@@ -24,7 +24,7 @@ import { classifyChapter, localGraph, type ChapterCategory } from "./chapterChem
 import type { Trajectory } from "./xyzParser";
 
 export const DETECTOR_NAME = "bond-diff";
-export const DETECTOR_VERSION = 3;
+export const DETECTOR_VERSION = 4;
 
 export interface DetectOptions {
   /** Frames a new bond state must hold before it counts as a change. */

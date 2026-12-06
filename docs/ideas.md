@@ -70,7 +70,7 @@ JSON export. No LLM needed for the first demo.
 
 The milestones from here (solids, liquids, gases, scaling) and their pass tests are in the
 roadmap tab of the literature review. Done so far: 0.1 CI, 0.2 LAMMPS dumps, 0.3 cell vectors,
-0.4 baselines runnable, 1.1 periodic boundaries.
+0.4 baselines runnable, 1.1 periodic boundaries, 1.2 bonding rules for ionic solids.
 
 Later: room sync of reviews, review from inside VR, an import for labels, and a hosted-model
 route through our own Worker.

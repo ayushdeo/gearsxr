@@ -9,7 +9,7 @@ import { computeBonds } from "../src/bonds";
 import { makeCell, minimumImage, parseCell, type Cell } from "../src/cell";
 import { detectBondEvents } from "../src/chapterDetect";
 import type { Trajectory } from "../src/xyzParser";
-import { eventSummary, firstFrames, loadXyz, random, shiftAndWrap } from "./helpers";
+import { eventSummary, frameRange, loadXyz, random, shiftAndWrap } from "./helpers";
 
 const TOBERMORITE: number[] = [28.01, 0, 0, -16.54, 25.8, 0, 0, 0, 23.42];
 
@@ -162,7 +162,8 @@ let tobe: Trajectory;
 let baseline: string[];
 
 before(async () => {
-  tobe = firstFrames(await loadXyz("public/samples/tobe.xyz"), 12);
+  // Frames 10-29 hold the sample's two calcium coordination events (12-27 and 20-22).
+  tobe = frameRange(await loadXyz("public/samples/tobe.xyz"), 10, 30);
   baseline = eventSummary(detectBondEvents(tobe));
 });
 

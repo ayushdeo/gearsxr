@@ -136,7 +136,8 @@ Still open:
 - 4 reactions still split. Their changes are two bonds apart and 6–14 frames apart in time.
 - In a fully bonded network such as a crystal, every bond change counts as a ring change,
   and the generic distance rule bonds metal pairs like Ca–Ca. The rules are validated on
-  small gas-phase molecules. Solids need their own bonding rules.
+  small gas-phase molecules. Solids need their own bonding rules. (Since fixed for Ca–Ca:
+  see "Bonding rules for ionic solids" below. Ring changes in crystals are milestone 1.3.)
 
 ## Third run: models with bonding context (Oct 2026)
 
@@ -312,3 +313,31 @@ The fix worked. gemma's percentage dipped slightly, but more of its labels are n
 checked (181 vs 172), so it got more names right in total (149 vs 144). qwen gained the most
 (112 → 135 correct) and now matches gemma's accuracy at twice the speed. gemma still gives a
 usable name for more events, so it stays the default.
+
+## Bonding rules for ionic solids (Dec 2026, roadmap milestone 1.2)
+
+On the tobermorite crystal (`public/samples/tobermorite.xyz`, tobermorite 11 Å,
+Ca4Si6O15(OH)2·5H2O), the covalent-radius rule alone produced 352 Ca–Ca "bonds" up to 4.2 Å
+apart and 128 Ca–Si "bonds" at 3.2 Å, and its Ca–O cutoff (2.90 Å) sat on the outer edge of
+the first Ca–O shell (2.3–2.9 Å). Two rules in `src/bonds.ts` fix this:
+
+- **Alkali and alkaline-earth metals bond only to anions** (N, O, F, S, Cl, Se, Br, I). They
+  are ions in silicates, cements, clays and electrolytes. Metallic Ca or Na would need this
+  rule relaxed.
+- **Ca–O cutoff 3.10 Å**, the minimum of the Ca–O distance distribution over the 30-frame
+  trajectory (`tobe.xyz`). 32% fewer Ca–O pair-frames sit within 0.05 Å of 3.10 Å than of
+  2.90 Å, so thermal motion crosses it less often.
+
+| Tobermorite crystal frame | Radius rule | With the pair rules |
+|---|---|---|
+| Si with exactly 4 O | 192 of 192 | 192 of 192 |
+| Ca with 7 O (the crystal's sevenfold coordination) | 128 of 128 | 128 of 128 |
+| Ca–Ca bonds | 352 | 0 |
+| Ca–Si bonds | 128 | 0 |
+| Events in the 30-frame trajectory | 3, including "Ca234–Ca236 bond breaks" | 2, both Ca coordination changes |
+| Detection speed on it | 114,000 atom-frames/s | 166,000 atom-frames/s |
+
+Silicon crystals keep their Si–Si bonds (diamond-cubic Si is fourfold), and C, H, N, O are
+unchanged, so the Transition1x numbers above still hold (CI checks this on every push). Tests:
+`tests/bonding.test.ts`. The two remaining events are still called "ring change"; a
+coordination-change category is milestone 1.3.

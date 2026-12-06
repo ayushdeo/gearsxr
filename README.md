@@ -20,7 +20,7 @@ GEARS XR (Extended Reality) is a browser-based molecular dynamics trajectory vie
 - Periodic cells (extended-XYZ `Lattice`, LAMMPS box bounds, orthogonal or triclinic): bonds across cell walls are found and drawn, and atoms wrapping through a wall keep their bonds.
 - Load crystal structures straight from the [Materials Project](https://next-gen.materialsproject.org/) by ID (e.g. `mp-149`) via its keyless OPTIMADE endpoint.
 - Play multi-frame trajectories with a frame slider, step buttons, and FPS control.
-- Color atoms by element and compute bonds per frame from covalent radii.
+- Color atoms by element and compute bonds per frame from covalent radii, with rules for ionic solids: alkali and alkaline-earth metals bond only to anions (no Ca–Ca or Ca–Si), and Ca–O uses a measured 3.10 Å cutoff (`src/bonds.ts`).
 - Visualize a 3D isosurface of a scalar field (electron density, molecular orbitals) from a Gaussian Cube file, with an adjustable isovalue and signed ± lobes.
 - Measure distances (2 atoms) and angles (3 atoms) on desktop and in VR.
 - Choose bundled 360-degree VR backgrounds.

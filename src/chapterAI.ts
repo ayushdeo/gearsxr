@@ -9,7 +9,7 @@
 // Transition1x benchmark; the model gets the category and the bonding around
 // each atom as context, so its label and its artifact call are grounded.
 
-import { BOND_TOLERANCE, HH_BOND_CUTOFF, bondCutoff } from "./bonds";
+import { BOND_RULE_TEXT, bondCutoff } from "./bonds";
 import { pairDistance } from "./cell";
 import { localGraph, neighborContext } from "./chapterChemistry";
 import { checkClaims } from "./chapterClaims";
@@ -121,7 +121,7 @@ function describeEvent(trajectory: Trajectory, chapter: Chapter, key: string) {
 }
 
 const SYSTEM_PROMPT = `You are a computational chemist naming events that a detector found in a molecular simulation trajectory.
-Bonds are inferred from distance: two atoms are bonded when closer than cutoff_A (sum of covalent radii x ${BOND_TOLERANCE}; ${HH_BOND_CUTOFF} Å for H-H).
+Bonds are inferred from distance: two atoms are bonded when closer than cutoff_A (${BOND_RULE_TEXT}).
 Each event gives:
 - category: computed from the bond graph and reliable. h2-elimination = two H atoms leave their partners and form H2; proton-transfer = an H moves from one partner to another; ring-change = a ring forms or opens; ligand-exchange = an atom swaps one bonding partner for another; bond-formation / bond-cleavage = bonds only form / only break.
 - summary: the detector's own description. For a single transfer or swap it states exactly which atom moved between which partners; for larger rearrangements it only counts bonds.

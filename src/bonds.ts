@@ -6,17 +6,72 @@ export interface Bond {
   b: number;
 }
 
-// Bonded if distance <= sum of covalent radii * tolerance.
+// Bonded if distance <= sum of covalent radii * tolerance, apart from the
+// pairs below.
 export const BOND_TOLERANCE = 1.2;
 // H2's bond (0.74 Å) sits right at 1.2 x the H radius sum (0.744 Å), so the
 // generic rule drew H2 only intermittently. Non-bonded H...H contacts are
 // well above 1.5 Å, so a fixed H-H cutoff is safe.
 export const HH_BOND_CUTOFF = 0.85;
 
-/** Distance (Å) below which two atoms count as bonded. */
+// Alkali and alkaline-earth metals are ions in the materials simulated here
+// (silicates, cements, clays, electrolytes), so they bond only to anions. The
+// radius rule alone joined them to each other and to silicon: in
+// tobermorite, 352 Ca-Ca "bonds" up to 4.2 Å apart and 128 Ca-Si at 3.2 Å.
+const IONIC_CATIONS = new Set(["Li", "Na", "K", "Rb", "Cs", "Be", "Mg", "Ca", "Sr", "Ba"]);
+const ANIONS = new Set(["N", "O", "F", "S", "Cl", "Se", "Br", "I"]);
+
+// Cutoffs (Å) set from measured distances instead of the radius rule, at the
+// gap after the first coordination shell.
+// Ca-O: 3.10 Å, the minimum of the Ca-O distance distribution over the
+// 30-frame tobermorite trajectory (public/samples/tobe.xyz). The radius rule
+// gave 2.90 Å, the outer edge of the first shell (2.3-2.9 Å in the crystal),
+// so thermal motion crossed it far more often.
+const PAIR_CUTOFFS: Record<string, number> = { "H-H": HH_BOND_CUTOFF, "Ca-O": 3.1 };
+
+const pairKey = (a: string, b: string) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+
+/** Distance (Å) below which two atoms count as bonded; 0 for pairs that never bond. */
 export function bondCutoff(symbolA: string, symbolB: string): number {
-  if (symbolA === "H" && symbolB === "H") return HH_BOND_CUTOFF;
+  const measured = PAIR_CUTOFFS[pairKey(symbolA, symbolB)];
+  if (measured !== undefined) return measured;
+  if ((IONIC_CATIONS.has(symbolA) && !ANIONS.has(symbolB)) || (IONIC_CATIONS.has(symbolB) && !ANIONS.has(symbolA))) return 0;
   return (getElementInfo(symbolA).radius + getElementInfo(symbolB).radius) * BOND_TOLERANCE;
+}
+
+/** The bonding rule in one sentence, for the model's instructions. */
+export const BOND_RULE_TEXT =
+  `sum of covalent radii x ${BOND_TOLERANCE}; ${HH_BOND_CUTOFF} Å for H-H; ` +
+  `${Object.entries(PAIR_CUTOFFS).filter(([k]) => k !== "H-H").map(([k, v]) => `${v.toFixed(2)} Å for ${k}`).join(", ")}; ` +
+  `alkali and alkaline-earth metals bond only to ${[...ANIONS].join(", ")}`;
+
+/**
+ * Element index per atom and the squared cutoff for every element pair in a
+ * frame, so the neighbor loops look cutoffs up instead of recomputing them.
+ */
+function cutoffTable(symbols: string[], numAtoms: number) {
+  const index = new Map<string, number>();
+  const types = new Int32Array(numAtoms);
+  for (let i = 0; i < numAtoms; i++) {
+    let t = index.get(symbols[i]);
+    if (t === undefined) {
+      t = index.size;
+      index.set(symbols[i], t);
+    }
+    types[i] = t;
+  }
+  const names = [...index.keys()];
+  const k = names.length;
+  const cutSq = new Float64Array(k * k);
+  let maxCutoff = 0;
+  for (let a = 0; a < k; a++) {
+    for (let b = 0; b < k; b++) {
+      const c = bondCutoff(names[a], names[b]);
+      cutSq[a * k + b] = c * c;
+      maxCutoff = Math.max(maxCutoff, c);
+    }
+  }
+  return { types, k, cutSq, maxCutoff };
 }
 
 /**
@@ -34,14 +89,9 @@ export function computeBonds(
 ): Bond[] {
   if (cell) return computePeriodicBonds(positions, frameIndex, numAtoms, symbols, cell);
   const base = frameIndex * numAtoms * 3;
-  const radii = new Float32Array(numAtoms);
-  let maxRadius = 0;
-  for (let i = 0; i < numAtoms; i++) {
-    const r = getElementInfo(symbols[i]).radius;
-    radii[i] = r;
-    if (r > maxRadius) maxRadius = r;
-  }
-  const cellSize = Math.max(maxRadius * 2 * BOND_TOLERANCE, HH_BOND_CUTOFF);
+  const { types, k, cutSq, maxCutoff } = cutoffTable(symbols, numAtoms);
+  if (maxCutoff === 0) return [];
+  const cellSize = maxCutoff;
 
   const cellOf = (x: number, y: number, z: number) =>
     `${Math.floor(x / cellSize)},${Math.floor(y / cellSize)},${Math.floor(z / cellSize)}`;
@@ -81,9 +131,8 @@ export function computeBonds(
             const ddy = yi - positions[offj + 1];
             const ddz = zi - positions[offj + 2];
             const distSq = ddx * ddx + ddy * ddy + ddz * ddz;
-            const cutoff =
-              symbols[i] === "H" && symbols[j] === "H" ? HH_BOND_CUTOFF : (radii[i] + radii[j]) * BOND_TOLERANCE;
-            if (distSq <= cutoff * cutoff) {
+            const limit = cutSq[types[i] * k + types[j]];
+            if (limit > 0 && distSq <= limit) {
               bonds.push({ a: i, b: j });
             }
           }
@@ -111,14 +160,8 @@ function computePeriodicBonds(
   cell: Cell,
 ): Bond[] {
   const base = frameIndex * numAtoms * 3;
-  const radii = new Float32Array(numAtoms);
-  let maxRadius = 0;
-  for (let i = 0; i < numAtoms; i++) {
-    const r = getElementInfo(symbols[i]).radius;
-    radii[i] = r;
-    if (r > maxRadius) maxRadius = r;
-  }
-  const maxCutoff = Math.max(maxRadius * 2 * BOND_TOLERANCE, HH_BOND_CUTOFF);
+  const { types, k, cutSq, maxCutoff } = cutoffTable(symbols, numAtoms);
+  if (maxCutoff === 0) return [];
   const bins = cell.widths.map((w) => Math.max(1, Math.floor(w / maxCutoff))) as [number, number, number];
   const inv = cell.inverse;
 
@@ -183,9 +226,8 @@ function computePeriodicBonds(
             d[2] = positions[offj + 2] - zi;
             minimumImage(cell, d);
             const distSq = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
-            const cutoff =
-              symbols[i] === "H" && symbols[j] === "H" ? HH_BOND_CUTOFF : (radii[i] + radii[j]) * BOND_TOLERANCE;
-            if (distSq <= cutoff * cutoff) bonds.push({ a: i, b: j });
+            const limit = cutSq[types[i] * k + types[j]];
+            if (limit > 0 && distSq <= limit) bonds.push({ a: i, b: j });
           }
         }
       }

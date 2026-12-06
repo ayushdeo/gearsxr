@@ -10,16 +10,16 @@ export async function loadXyz(relativePath: string): Promise<Trajectory> {
   return parseExtendedXYZ(new Blob([readFileSync(join(ROOT, relativePath))]));
 }
 
-/** First `frames` frames of a trajectory. */
-export function firstFrames(t: Trajectory, frames: number): Trajectory {
-  const n = Math.min(frames, t.numFrames);
+/** Frames `from` (inclusive) to `to` (exclusive) of a trajectory. */
+export function frameRange(t: Trajectory, from: number, to: number): Trajectory {
+  const end = Math.min(to, t.numFrames);
   return {
     ...t,
-    numFrames: n,
-    positions: t.positions.slice(0, n * t.numAtoms * 3),
-    frameSymbols: t.frameSymbols.slice(0, n * t.numAtoms),
-    comments: t.comments.slice(0, n),
-    cells: t.cells?.slice(0, n),
+    numFrames: end - from,
+    positions: t.positions.slice(from * t.numAtoms * 3, end * t.numAtoms * 3),
+    frameSymbols: t.frameSymbols.slice(from * t.numAtoms, end * t.numAtoms),
+    comments: t.comments.slice(from, end),
+    cells: t.cells?.slice(from, end),
   };
 }
 

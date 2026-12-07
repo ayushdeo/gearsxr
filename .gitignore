@@ -12,3 +12,6 @@ bench/
 # Baseline run scratch files (tools/baselines/run_baselines.py)
 tools/baselines/work/
 tools/thermal/work/
+
+# Python caches
+__pycache__/

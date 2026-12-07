@@ -65,6 +65,12 @@ async function main() {
     };
   }
 
+  // How the count depends on how long a change must last before it counts.
+  const persistence = [3, 5, 10, 20].map((frames) => {
+    const list = frames === DEFAULT_DETECT_OPTIONS.minPersistFrames ? events : detectBondEvents(t, { ...DEFAULT_DETECT_OPTIONS, minPersistFrames: frames });
+    return { frames, fs: frames * args.fsPerFrame, events: list.length, transient: list.filter((e) => e.category === "transient").length };
+  });
+
   const categories = count(events.map((e) => e.category));
   const bonds = count(events.flatMap((e) => [...e.formed, ...e.broken].map(pairType)));
   const pct = (n: number, d: number) => (d ? `${((n / d) * 100).toFixed(1)}%` : "n/a");
@@ -89,6 +95,12 @@ async function main() {
     `| Bond type changed | Changes |`,
     `|---|---|`,
     ...Object.entries(bonds).map(([k, n]) => `| ${k} | ${n} |`),
+    ``,
+    `How long a change must last before it counts (the default is ${DEFAULT_DETECT_OPTIONS.minPersistFrames} frames):`,
+    ``,
+    `| Persistence | Events | Events per ps | Transient |`,
+    `|---|---|---|---|`,
+    ...persistence.map((p) => `| ${p.frames} frames (${p.fs} fs) | ${p.events} | ${(p.events / ps).toFixed(2)} | ${pct(p.transient, p.events)} |`),
     ``,
     `Examples, one per category:`,
     ``,
@@ -119,7 +131,7 @@ async function main() {
     join(args.out, "report.json"),
     JSON.stringify(
       {
-        atoms: t.numAtoms, frames: t.numFrames, ps, fsPerFrame: args.fsPerFrame, seconds, categories, bonds, models,
+        atoms: t.numAtoms, frames: t.numFrames, ps, fsPerFrame: args.fsPerFrame, seconds, categories, bonds, persistence, models,
         events: events.map((e) => ({ startFrame: e.startFrame, endFrame: e.endFrame, category: e.category, label: e.label, formed: e.formed, broken: e.broken })),
       },
       null,

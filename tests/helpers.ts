@@ -52,16 +52,24 @@ export function toFractional(cell: Cell, x: number, y: number, z: number): [numb
   ];
 }
 
-/** Moves every atom of every frame by `shift` and wraps it back into its frame's cell. */
-export function shiftAndWrap(t: Trajectory, shift: [number, number, number]): Trajectory {
+/**
+ * Moves every atom by the same fraction of the cell (`fraction` of a, b, c)
+ * in every frame and wraps it back into the cell. In a cell that changes
+ * between frames (NPT, deformation) this is the shift that leaves the
+ * physics unchanged; a fixed Cartesian vector would drift relative to the box.
+ */
+export function shiftAndWrap(t: Trajectory, fraction: [number, number, number]): Trajectory {
   const positions = new Float32Array(t.positions.length);
   for (let f = 0; f < t.numFrames; f++) {
     const cell = t.cells![f]!;
     const m = cell.vectors;
     for (let i = 0; i < t.numAtoms; i++) {
       const off = (f * t.numAtoms + i) * 3;
-      const frac = toFractional(cell, t.positions[off] + shift[0], t.positions[off + 1] + shift[1], t.positions[off + 2] + shift[2]);
-      const w = frac.map((v) => v - Math.floor(v));
+      const frac = toFractional(cell, t.positions[off], t.positions[off + 1], t.positions[off + 2]);
+      const w = frac.map((v, k) => {
+        const moved = v + fraction[k];
+        return moved - Math.floor(moved);
+      });
       for (let c = 0; c < 3; c++) positions[off + c] = w[0] * m[c] + w[1] * m[3 + c] + w[2] * m[6 + c];
     }
   }

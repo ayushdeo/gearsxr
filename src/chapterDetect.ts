@@ -9,7 +9,8 @@
 // event, so e.g. a proton transfer reads as one chapter, not a break + a form.
 // Concerted changes on bonded neighbors (a ring opening while an adjacent H
 // shifts) also merge within that window; neighbors come from the bond graph,
-// so separate molecules that merely touch never merge.
+// so separate molecules that merely touch never merge. Groups made only of
+// bonds to ionic cations (Ca-O and the like) are then split per ion.
 // An exchange can take longer than that window (an atom sits between
 // partners), so an atom's consecutive changes in opposite directions (a break
 // then a formation, or a formation then a break) link within
@@ -18,13 +19,13 @@
 // minimum image, so bonds across a cell wall are seen and an atom wrapping
 // through a wall is neither a jump nor an event.
 
-import { computeBonds } from "./bonds";
-import { frameCell, minimumImage } from "./cell";
-import { classifyChapter, localGraph, type ChapterCategory } from "./chapterChemistry";
+import { computeBonds, isIonicCation } from "./bonds";
+import { frameCell, frameDisplacement } from "./cell";
+import { classifyChapter, coordinationLabel, localGraph, type ChapterCategory } from "./chapterChemistry";
 import type { Trajectory } from "./xyzParser";
 
 export const DETECTOR_NAME = "bond-diff";
-export const DETECTOR_VERSION = 4;
+export const DETECTOR_VERSION = 5;
 
 export interface DetectOptions {
   /** Frames a new bond state must hold before it counts as a change. */
@@ -98,12 +99,16 @@ function jumpedAtoms(trajectory: Trajectory, frame: number, threshold: number): 
   const prev = cur - numAtoms * 3;
   const limitSq = threshold * threshold;
   const cell = frameCell(trajectory, frame);
+  const prevCell = frameCell(trajectory, frame - 1);
   const d = new Float64Array(3);
   for (let i = 0; i < numAtoms; i++) {
-    d[0] = positions[cur + i * 3] - positions[prev + i * 3];
-    d[1] = positions[cur + i * 3 + 1] - positions[prev + i * 3 + 1];
-    d[2] = positions[cur + i * 3 + 2] - positions[prev + i * 3 + 2];
-    if (cell) minimumImage(cell, d);
+    if (cell && prevCell) {
+      frameDisplacement(prevCell, cell, positions.subarray(prev + i * 3, prev + i * 3 + 3), positions.subarray(cur + i * 3, cur + i * 3 + 3), d);
+    } else {
+      d[0] = positions[cur + i * 3] - positions[prev + i * 3];
+      d[1] = positions[cur + i * 3 + 1] - positions[prev + i * 3 + 1];
+      d[2] = positions[cur + i * 3 + 2] - positions[prev + i * 3 + 2];
+    }
     if (d[0] * d[0] + d[1] * d[1] + d[2] * d[2] > limitSq) jumped.add(i);
     else if (species[frame * numAtoms + i] !== species[(frame - 1) * numAtoms + i]) jumped.add(i);
   }
@@ -322,6 +327,23 @@ function describe(group: BondChange[], symbols: string[]): { kind: ChapterKind; 
   return { kind, label: `${group.length} bonds change around ${name(center)}: ${tally}` };
 }
 
+/**
+ * Splits a group whose every change binds an ionic cation (Ca, Na, ...) into
+ * one group per ion. In a crystal, neighboring ions share oxygens, so the
+ * shared-atom links chain a whole layer's changes into one event; for
+ * coordination changes the unit a reviewer judges is one ion.
+ */
+function splitByIon(group: BondChange[], symbols: string[]): BondChange[][] {
+  const ionOf = (c: BondChange) => (isIonicCation(symbols[c.a]) ? c.a : isIonicCation(symbols[c.b]) ? c.b : null);
+  if (group.length < 2 || !group.every((c) => ionOf(c) !== null)) return [group];
+  const byIon = new Map<number, BondChange[]>();
+  for (const c of group) {
+    const ion = ionOf(c)!;
+    byIon.set(ion, [...(byIon.get(ion) ?? []), c]);
+  }
+  return [...byIon.values()];
+}
+
 export function detectBondEvents(
   trajectory: Trajectory,
   options: DetectOptions = DEFAULT_DETECT_OPTIONS,
@@ -331,6 +353,7 @@ export function detectBondEvents(
   const changes = detectBondChanges(trajectory, options, onProgress);
 
   return groupChanges(changes, options.groupWindowFrames, options.transferWindowFrames)
+    .flatMap((group) => splitByIon(group, frameSymbols(trajectory, Math.min(...group.map((c) => c.frame)))))
     .map((group) => {
       // Name atoms by their element at the event, not in frame 0.
       const symbols = frameSymbols(trajectory, Math.min(...group.map((c) => c.frame)));
@@ -346,8 +369,12 @@ export function detectBondEvents(
         formed: group.filter((c) => c.formed).map((c): BondPair => [c.a, c.b]),
         broken: group.filter((c) => !c.formed).map((c): BondPair => [c.a, c.b]),
       };
-      const category = classifyChapter(trajectory, geometry, localGraph(trajectory, geometry, options.minPersistFrames));
-      return { ...describe(group, symbols), ...geometry, category };
+      const graph = localGraph(trajectory, geometry, options.minPersistFrames);
+      const category = classifyChapter(trajectory, geometry, graph);
+      const described = describe(group, symbols);
+      // An ion's neighbor count says more than a list of bonds.
+      if (category === "coordination-change") described.label = coordinationLabel(trajectory, geometry, graph);
+      return { ...described, ...geometry, category };
     })
     .sort((x, y) => x.startFrame - y.startFrame || x.atoms[0] - y.atoms[0]);
 }

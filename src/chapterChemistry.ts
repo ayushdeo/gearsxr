@@ -4,9 +4,14 @@
 // on categories when asked to infer them from raw bond lists, while the rules
 // below are the same ones the Transition1x answer key uses
 // (tools/benchmark/t1x_to_benchmark.py), so the model is left to name and
-// explain events, which is where it adds value.
+// explain events, which is where it adds value. Two categories are for
+// solids and have no counterpart in that gas-phase key: coordination-change
+// (an ion such as Ca gains or loses neighbors) and bridge-change (a bond to
+// an oxygen linking two network formers such as Si breaks or forms). They are
+// checked before ring-change, because in a fully bonded crystal almost any
+// bond change alters a ring count.
 
-import { computeBonds } from "./bonds";
+import { computeBonds, isIonicCation } from "./bonds";
 import { separation } from "./cell";
 import type { BondPair } from "./chapterDetect";
 import type { Trajectory } from "./xyzParser";
@@ -14,6 +19,8 @@ import type { Trajectory } from "./xyzParser";
 export const CHAPTER_CATEGORIES = [
   "h2-elimination",
   "proton-transfer",
+  "coordination-change",
+  "bridge-change",
   "ring-change",
   "bond-formation",
   "bond-cleavage",
@@ -22,6 +29,9 @@ export const CHAPTER_CATEGORIES = [
 ] as const;
 
 export type ChapterCategory = (typeof CHAPTER_CATEGORIES)[number];
+
+/** Atoms that build oxide networks by sharing bridging oxygens (silicates, aluminosilicates, borates, phosphates). */
+const NETWORK_FORMERS = new Set(["Si", "Al", "B", "P", "Ge"]);
 
 /** Radius (Å) around event atoms used for local graphs; covers rings up to ~8 atoms. */
 const LOCAL_RADIUS = 6;
@@ -126,6 +136,19 @@ export function classifyChapter(
       if (formed.some(([c, d]) => (c === h || d === h) && (c === h ? d : c) !== donor)) return "proton-transfer";
     }
   }
+  const changed = [...formed, ...broken];
+  if (changed.length && changed.every(([a, b]) => isIonicCation(symbol(a)) || isIonicCation(symbol(b)))) {
+    return "coordination-change";
+  }
+  // A former-O bond where the O links two formers: before the bond breaks, or once it has formed.
+  const bridges = (pairs: BondPair[], bonds: BondPair[]) =>
+    pairs.some(([a, b]) => {
+      const former = NETWORK_FORMERS.has(symbol(a)) ? a : NETWORK_FORMERS.has(symbol(b)) ? b : null;
+      const oxygen = former === a ? b : a;
+      if (former === null || symbol(oxygen) !== "O") return false;
+      return bonds.filter(([c, d]) => (c === oxygen || d === oxygen) && NETWORK_FORMERS.has(symbol(c === oxygen ? d : c))).length >= 2;
+    });
+  if (bridges(broken, graph.before) || bridges(formed, graph.after)) return "bridge-change";
   if (cyclomatic(graph.atoms, graph.before) !== cyclomatic(graph.atoms, graph.after)) return "ring-change";
   if (formed.length && !broken.length) return "bond-formation";
   if (broken.length && !formed.length) return "bond-cleavage";
@@ -143,4 +166,51 @@ export function neighborContext(trajectory: Trajectory, event: ChapterGeometry, 
     bonded_before: neighbors(graph.before, atom),
     bonded_after: neighbors(graph.after, atom),
   }));
+}
+
+/** What a neighbor is in a bond graph: water (O with 2 H), hydroxyl (1 H), framework O, or its element. */
+function ligandKind(trajectory: Trajectory, frame: number, atom: number, bonds: BondPair[]): string {
+  if (symbolAt(trajectory, frame, atom) !== "O") return symbolAt(trajectory, frame, atom);
+  const hydrogens = bonds.filter(
+    ([a, b]) => (a === atom || b === atom) && symbolAt(trajectory, frame, a === atom ? b : a) === "H",
+  ).length;
+  return hydrogens >= 2 ? "water" : hydrogens === 1 ? "hydroxyl" : "framework O";
+}
+
+/** "5 O (2 water, 3 framework O)" or "1 water O". */
+function ligandSummary(kinds: string[]): string {
+  const counts = new Map<string, number>();
+  for (const k of kinds) counts.set(k, (counts.get(k) ?? 0) + 1);
+  const oxygens = kinds.filter((k) => k === "water" || k === "hydroxyl" || k === "framework O").length;
+  const order = (k: string) => ["water", "hydroxyl", "framework O"].indexOf(k) >>> 0; // unknown kinds last
+  const parts = [...counts].sort((x, y) => order(x[0]) - order(y[0]) || x[0].localeCompare(y[0])).map(([kind, n]) => `${n} ${kind}`);
+  if (oxygens === kinds.length && counts.size > 1) return `${kinds.length} O (${parts.join(", ")})`;
+  return parts.join(", ");
+}
+
+/**
+ * Detector name for a coordination change, per ion: neighbor counts before
+ * and after, and what it lost and gained, e.g.
+ * "Ca59 goes from 7 to 3 neighbors: loses 5 O (2 water, 3 framework O), gains 1 water".
+ */
+export function coordinationLabel(trajectory: Trajectory, event: ChapterGeometry, graph: LocalGraph): string {
+  const frame = event.startFrame;
+  const ions = event.atoms.filter((atom) => isIonicCation(symbolAt(trajectory, event.startFrame, atom)));
+  const partner = ([a, b]: BondPair, ion: number) => (a === ion ? b : b === ion ? a : null);
+  const count = (bonds: BondPair[], ion: number) => bonds.filter(([a, b]) => a === ion || b === ion).length;
+  return ions
+    .map((ion) => {
+      const lost = event.broken.map((p) => partner(p, ion)).filter((x): x is number => x !== null);
+      const gained = event.formed.map((p) => partner(p, ion)).filter((x): x is number => x !== null);
+      const changes = [
+        lost.length ? `loses ${ligandSummary(lost.map((o) => ligandKind(trajectory, frame, o, graph.before)))}` : "",
+        gained.length ? `gains ${ligandSummary(gained.map((o) => ligandKind(trajectory, frame, o, graph.after)))}` : "",
+      ].filter(Boolean);
+      const name = `${symbolAt(trajectory, event.startFrame, ion)}${ion}`;
+      // Counted from this event's own changes, so the numbers add up even if
+      // other bonds of the ion flicker in the meantime.
+      const before = count(graph.before, ion);
+      return `${name} goes from ${before} to ${before - lost.length + gained.length} neighbors: ${changes.join(", ")}`;
+    })
+    .join("; ");
 }

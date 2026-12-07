@@ -63,6 +63,8 @@ type AiState = "checking" | "ready" | "disconnected" | "busy" | "done" | "error"
 const CATEGORY_NAME: Record<ChapterCategory, string> = {
   "h2-elimination": "H₂ elimination",
   "proton-transfer": "H transfer",
+  "coordination-change": "Coordination change",
+  "bridge-change": "Bridge change",
   "ring-change": "Ring change",
   "bond-formation": "Bond formation",
   "bond-cleavage": "Bond cleavage",

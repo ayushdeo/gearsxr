@@ -6,7 +6,7 @@
 import assert from "node:assert/strict";
 import { before, test } from "node:test";
 import { computeBonds } from "../src/bonds";
-import { makeCell, minimumImage, parseCell, type Cell } from "../src/cell";
+import { frameDisplacement, makeCell, minimumImage, parseCell, type Cell } from "../src/cell";
 import { detectBondEvents } from "../src/chapterDetect";
 import type { Trajectory } from "../src/xyzParser";
 import { eventSummary, frameRange, loadXyz, random, shiftAndWrap } from "./helpers";
@@ -158,11 +158,25 @@ test("a bond that breaks across a wall is an event", () => {
   assert.deepEqual(detectBondEvents(make(null)), [], "without the cell the bond is never seen");
 });
 
+test("in a growing cell, wrapping through a wall is not movement", () => {
+  // An atom drifts from 0.99 to 1.01 of the cell (wrapped to 0.01) while the
+  // cell grows from 100 to 103 Å, as in a deformation run. It moved about
+  // 2 Å; Cartesian minimum images would add the 3 Å the cell grew.
+  const before = makeCell([100, 0, 0, 0, 20, 0, 0, 0, 20])!;
+  const after = makeCell([103, 0, 0, 0, 20, 0, 0, 0, 20])!;
+  const d = [0, 0, 0];
+  frameDisplacement(before, after, [99, 10, 10], [0.01 * 103, 10, 10], d);
+  assert.ok(Math.abs(d[0] - 0.02 * 103) < 1e-9, `${d[0]}`);
+  const naive = [0.01 * 103 - 99, 0, 0];
+  minimumImage(after, naive);
+  assert.ok(Math.abs(naive[0] - 5.03) < 1e-9, "the Cartesian version adds the cell's 3 Å growth");
+});
+
 let tobe: Trajectory;
 let baseline: string[];
 
 before(async () => {
-  // Frames 10-29 hold the sample's two calcium coordination events (12-27 and 20-22).
+  // Frames 10-29 of the sample's tensile test, where Ca ions are still changing neighbors.
   tobe = frameRange(await loadXyz("public/samples/tobe.xyz"), 10, 30);
   baseline = eventSummary(detectBondEvents(tobe));
 });
@@ -170,11 +184,9 @@ before(async () => {
 test("tobermorite events are unchanged by 100 random shifts and re-wrapping", () => {
   assert.ok(baseline.length > 0, "the sample should contain events");
   const rand = random(42);
-  const v = tobe.cells![0]!.vectors;
   for (let trial = 0; trial < 100; trial++) {
-    const f = [rand(), rand(), rand()];
-    const shift: [number, number, number] = [0, 1, 2].map((c) => f[0] * v[c] + f[1] * v[3 + c] + f[2] * v[6 + c]) as [number, number, number];
-    const moved = eventSummary(detectBondEvents(shiftAndWrap(tobe, shift)));
-    assert.deepEqual(moved, baseline, `trial ${trial}, shift ${shift.map((x) => x.toFixed(2))}`);
+    const fraction: [number, number, number] = [rand(), rand(), rand()];
+    const moved = eventSummary(detectBondEvents(shiftAndWrap(tobe, fraction)));
+    assert.deepEqual(moved, baseline, `trial ${trial}, shift ${fraction.map((x) => x.toFixed(3))} of the cell`);
   }
 });

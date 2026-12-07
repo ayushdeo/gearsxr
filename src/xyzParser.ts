@@ -43,6 +43,10 @@ export interface FrameLayout {
   symbolIndex: number;
   positionIndices: [number, number, number];
   idIndex: number | null;
+  /** Columns the Properties field declares, species included (0 when there is no Properties field). */
+  declaredColumns: number;
+  /** The ID is the last declared property. */
+  idIsLast: boolean;
 }
 
 interface ParsedAtom {
@@ -99,7 +103,7 @@ function findField(fields: PropertyField[], names: Set<string>, minCount = 1): P
 export function getFrameLayout(comment: string): FrameLayout {
   const fields = parseProperties(comment);
   if (!fields) {
-    return { symbolIndex: 0, positionIndices: [1, 2, 3], idIndex: null };
+    return { symbolIndex: 0, positionIndices: [1, 2, 3], idIndex: null, declaredColumns: 0, idIsLast: false };
   }
 
   const symbolField = findField(fields, SYMBOL_PROPERTY_NAMES);
@@ -117,6 +121,8 @@ export function getFrameLayout(comment: string): FrameLayout {
         ? [xField.start, yField.start, zField.start]
         : [1, 2, 3],
     idIndex: idField?.start ?? null,
+    declaredColumns: fields.reduce((n, field) => n + field.count, 0),
+    idIsLast: idField !== undefined && idField === fields[fields.length - 1],
   };
 }
 
@@ -133,7 +139,13 @@ function parseAtomLine(line: string, layout: FrameLayout, frameIndex: number, at
 
   let id: number | null = null;
   if (layout.idIndex !== null) {
-    const parsedId = Number(parts[layout.idIndex]);
+    // Some writers append columns (e.g. velocities) without updating the
+    // Properties field, which then points the ID at a number column. When the
+    // ID is declared last and the line has extra columns, it is still the
+    // line's last column. (public/samples/tobe.xyz is such a file: without
+    // this its atoms were shuffled between frames.)
+    const shifted = layout.idIsLast && parts.length > layout.declaredColumns;
+    const parsedId = Number(parts[shifted ? parts.length - 1 : layout.idIndex]);
     if (Number.isInteger(parsedId)) {
       id = parsedId;
     }

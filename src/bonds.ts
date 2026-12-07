@@ -19,6 +19,9 @@ export const HH_BOND_CUTOFF = 0.85;
 // radius rule alone joined them to each other and to silicon: in
 // tobermorite, 352 Ca-Ca "bonds" up to 4.2 Å apart and 128 Ca-Si at 3.2 Å.
 const IONIC_CATIONS = new Set(["Li", "Na", "K", "Rb", "Cs", "Be", "Mg", "Ca", "Sr", "Ba"]);
+
+/** Alkali and alkaline-earth metals: ions that bond only to anions. */
+export const isIonicCation = (symbol: string) => IONIC_CATIONS.has(symbol);
 const ANIONS = new Set(["N", "O", "F", "S", "Cl", "Se", "Br", "I"]);
 
 // Cutoffs (Å) set from measured distances instead of the radius rule, at the

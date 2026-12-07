@@ -129,6 +129,37 @@ export function minimumImage(cell: Cell, d: { [index: number]: number }): void {
   d[2] = f0 * m[2] + f1 * m[5] + f2 * m[8];
 }
 
+/**
+ * How far an atom moved from `prev` (in cell `prevCell`) to `cur` (in
+ * `cell`), written into `out`. With a changing cell (NPT or a deformation
+ * run), Cartesian differences mix in the cell's own change for any atom
+ * wrapped in one frame and not the other, so the step is taken in fractional
+ * coordinates, each position in its own frame's cell, and converted back
+ * with the current cell. For an unchanged cell this is the minimum image of
+ * cur - prev.
+ */
+export function frameDisplacement(
+  prevCell: Cell,
+  cell: Cell,
+  prev: ArrayLike<number>,
+  cur: ArrayLike<number>,
+  out: { [index: number]: number },
+): void {
+  if (prevCell === cell) {
+    for (let c = 0; c < 3; c++) out[c] = cur[c] - prev[c];
+    minimumImage(cell, out);
+    return;
+  }
+  const frac = (m: Cell, r: ArrayLike<number>, k: number) =>
+    r[0] * m.inverse[k] + r[1] * m.inverse[3 + k] + r[2] * m.inverse[6 + k];
+  const f = [0, 1, 2].map((k) => {
+    const step = frac(cell, cur, k) - frac(prevCell, prev, k);
+    return cell.pbc[k] ? step - Math.round(step) : step;
+  });
+  const m = cell.reduced;
+  for (let c = 0; c < 3; c++) out[c] = f[0] * m[c] + f[1] * m[3 + c] + f[2] * m[6 + c];
+}
+
 /** The cell of a frame, or null for a non-periodic trajectory. */
 export function frameCell(trajectory: Trajectory, frame: number): Cell | null {
   return trajectory.cells?.[frame] ?? null;

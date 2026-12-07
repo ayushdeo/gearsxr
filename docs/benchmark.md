@@ -334,10 +334,53 @@ the first Ca–O shell (2.3–2.9 Å). Two rules in `src/bonds.ts` fix this:
 | Ca with 7 O (the crystal's sevenfold coordination) | 128 of 128 | 128 of 128 |
 | Ca–Ca bonds | 352 | 0 |
 | Ca–Si bonds | 128 | 0 |
-| Events in the 30-frame trajectory | 3, including "Ca234–Ca236 bond breaks" | 2, both Ca coordination changes |
-| Detection speed on it | 114,000 atom-frames/s | 166,000 atom-frames/s |
+| Ca–Ca or Ca–Si bonds anywhere in the 30-frame trajectory | present | none |
 
 Silicon crystals keep their Si–Si bonds (diamond-cubic Si is fourfold), and C, H, N, O are
 unchanged, so the Transition1x numbers above still hold (CI checks this on every push). Tests:
-`tests/bonding.test.ts`. The two remaining events are still called "ring change"; a
-coordination-change category is milestone 1.3.
+`tests/bonding.test.ts`.
+
+Correction: event counts first reported here for `tobe.xyz` (3 events before, 2 after) were
+measured with its atoms shuffled between frames; see the next section.
+
+## Coordination and bridge categories (Dec 2026, roadmap milestone 1.3)
+
+**First, a broken sample.** `public/samples/tobe.xyz` declares 7 number columns after the
+element (`pos`, `charge`, `forces`) but each line has 10, so its declared `id` column pointed
+at a force value. The parser found no valid IDs and kept atoms in file order, which changes
+every frame: up to 1,344 of 1,408 atoms seemed to jump between frames, and every event found
+on this sample until now was an artifact. The parser now takes the ID from the last column
+when the ID is declared last and a line has extra columns. With that, no atom changes element
+or jumps. The file is a **tensile test**: the cell is stretched along the layer-stacking axis
+from 23.42 to 26.92 Å (+15%), two frames per strain step.
+
+**What the detector now finds in it.** 426 Ca–O bonds change as the layers are pulled apart.
+Grouping by shared atoms chained them into 3 events of up to 237 bonds, because neighboring
+Ca ions share oxygens. Groups made only of bonds to ionic cations are now split per ion, so
+each event is one ion's change: 128 events with 1 to 12 bond changes each.
+
+**Two categories for solids**, checked before "ring change" (which fires on almost anything
+in a fully bonded crystal):
+
+- `coordination-change`: every changed bond joins an ionic cation (Ca, Na, Mg, ...) to a
+  neighbor. Named by the ion's neighbor count and what it lost and gained, e.g. "Ca611 goes
+  from 7 to 5 neighbors: loses 3 O (1 hydroxyl, 2 framework O), gains 1 hydroxyl". Oxygens
+  are water (2 H), hydroxyl (1 H) or framework O.
+- `bridge-change`: a bond between a network former (Si, Al, B, P, Ge) and an oxygen that links
+  two formers breaks or forms, i.e. a silicate chain splitting or joining.
+
+| Tobermorite tensile test | Before 1.3 | After |
+|---|---|---|
+| Events called "ring change" | all (on shuffled atoms) | 0 of 128 |
+| Events called "coordination change" | 0 | 128 of 128, one Ca each |
+| Neighbor counts in the names add up (after = before − lost + gained) | | 128 of 128 |
+| False claims in the detector's names (claim checker) | | 0 |
+
+Also fixed: in a cell that changes between frames, atom motion for the jump check is now
+measured in fractional coordinates. Cartesian minimum images add the cell's change to any atom
+that wraps through a wall (3 Å for a 100 Å cell stretched 3% per frame), enough to pass the
+2.5 Å jump threshold and silently drop a real bond change.
+
+Still open for 1.3: agreement with reviewers on at least 85% of categories needs the reviewed
+tobermorite set (milestone 1.7). Tests: `tests/coordination.test.ts`. Molecules are unchanged:
+the Transition1x check still passes.

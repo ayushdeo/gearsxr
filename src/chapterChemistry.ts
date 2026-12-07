@@ -9,7 +9,9 @@
 // (an ion such as Ca gains or loses neighbors) and bridge-change (a bond to
 // an oxygen linking two network formers such as Si breaks or forms). They are
 // checked before ring-change, because in a fully bonded crystal almost any
-// bond change alters a ring count.
+// bond change alters a ring count. "transient" (bonds that break and re-form
+// within one event, so nothing changes in the end) comes first of all; the
+// key has no such category because it compares only the end points.
 
 import { computeBonds, isIonicCation } from "./bonds";
 import { separation } from "./cell";
@@ -17,6 +19,7 @@ import type { BondPair } from "./chapterDetect";
 import type { Trajectory } from "./xyzParser";
 
 export const CHAPTER_CATEGORIES = [
+  "transient",
   "h2-elimination",
   "proton-transfer",
   "coordination-change",
@@ -124,6 +127,12 @@ export function classifyChapter(
   const { formed, broken } = event;
   const symbol = (atom: number) => symbolAt(trajectory, event.startFrame, atom);
   const brokenAtoms = new Set(broken.flat());
+
+  // Every bond that broke also re-formed (or the reverse): nothing changed in
+  // the end. Usually vibration across the cutoff rather than chemistry.
+  const key = ([a, b]: BondPair) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+  const brokenKeys = new Set(broken.map(key));
+  if (formed.length && formed.length === broken.length && formed.every((p) => brokenKeys.has(key(p)))) return "transient";
 
   // Two H atoms leave their partners and bond to each other.
   if (formed.some(([a, b]) => symbol(a) === "H" && symbol(b) === "H" && brokenAtoms.has(a) && brokenAtoms.has(b))) {

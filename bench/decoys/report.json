@@ -1,0 +1,6351 @@
+{
+ "models": [],
+ "results": [
+  {
+   "id": "C5H5NO_rxn5691",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn9925",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1826",
+   "decoys": {
+    "flicker": [
+     2,
+     9
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn5697",
+   "decoys": {
+    "flicker": [
+     4,
+     8
+    ],
+    "sustained": [
+     5,
+     10
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7953",
+   "decoys": {
+    "flicker": [
+     3,
+     10
+    ],
+    "sustained": [
+     4,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4111",
+   "decoys": {
+    "flicker": [
+     2,
+     6
+    ],
+    "sustained": [
+     3,
+     7
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1788",
+   "decoys": {
+    "flicker": [
+     1,
+     6
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7061",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0892",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     1,
+     3
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1083",
+   "decoys": {
+    "flicker": [
+     3,
+     8
+    ],
+    "sustained": [
+     2,
+     3
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn2548",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn6196",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     1,
+     8
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1790",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7547",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     2,
+     8
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1283",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     0,
+     7
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1792",
+   "decoys": {
+    "flicker": [
+     1,
+     6
+    ],
+    "sustained": [
+     2,
+     7
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7060",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 8
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7946",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4519",
+   "decoys": {
+    "flicker": [
+     2,
+     9
+    ],
+    "sustained": [
+     3,
+     4
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn9592",
+   "decoys": {
+    "flicker": null,
+    "sustained": null,
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": null,
+    "flicker-2": null,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": null,
+    "flicker2": null,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": null,
+   "sustainedTransient": null,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1320",
+   "decoys": {
+    "flicker": [
+     5,
+     10
+    ],
+    "sustained": [
+     3,
+     4
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1063",
+   "decoys": {
+    "flicker": [
+     4,
+     9
+    ],
+    "sustained": [
+     5,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn6194",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     1,
+     8
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn5694",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     6,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn2556",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8838",
+   "decoys": {
+    "flicker": [
+     4,
+     8
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2HNO_rxn4441",
+   "decoys": {
+    "flicker": null,
+    "sustained": null,
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": null,
+    "flicker-2": null,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": null,
+    "flicker2": null,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": null,
+   "sustainedTransient": null,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8829",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     0,
+     1
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7063",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     2,
+     7
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1279",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1152",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     3,
+     10
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 1,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn2557",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4523",
+   "decoys": {
+    "flicker": [
+     1,
+     8
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2HNO_rxn4442",
+   "decoys": {
+    "flicker": null,
+    "sustained": null,
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": null,
+    "flicker-2": null,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": null,
+    "flicker2": null,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": null,
+   "sustainedTransient": null,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn6193",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     1,
+     9
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1147",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     3,
+     10
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4499",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4522",
+   "decoys": {
+    "flicker": [
+     2,
+     9
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8825",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     4,
+     8
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7943",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     2,
+     8
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1786",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 6
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1062",
+   "decoys": {
+    "flicker": [
+     4,
+     9
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4120",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0106",
+   "decoys": {
+    "flicker": [
+     4,
+     9
+    ],
+    "sustained": [
+     1,
+     5
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H8N2O_rxn4063",
+   "decoys": {
+    "flicker": [
+     0,
+     8
+    ],
+    "sustained": [
+     2,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1094",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1287",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1061",
+   "decoys": {
+    "flicker": [
+     0,
+     8
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4116",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     3,
+     7
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1090",
+   "decoys": {
+    "flicker": [
+     3,
+     9
+    ],
+    "sustained": [
+     2,
+     3
+    ],
+    "jump": 8
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn5690",
+   "decoys": {
+    "flicker": [
+     5,
+     10
+    ],
+    "sustained": [
+     6,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn9246",
+   "decoys": {
+    "flicker": [
+     0,
+     8
+    ],
+    "sustained": [
+     0,
+     8
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4521",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8835",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     6,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7948",
+   "decoys": {
+    "flicker": null,
+    "sustained": null,
+    "jump": 6
+   },
+   "rejected": {
+    "flicker-1": null,
+    "flicker-2": null,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": null,
+    "flicker2": null,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": null,
+   "sustainedTransient": null,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4109",
+   "decoys": {
+    "flicker": null,
+    "sustained": null,
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": null,
+    "flicker-2": null,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": null,
+    "flicker2": null,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": null,
+   "sustainedTransient": null,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1277",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1829",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8843",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0347",
+   "decoys": {
+    "flicker": [
+     3,
+     8
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4520",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     0,
+     6
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3HNO2_rxn8946",
+   "decoys": {
+    "flicker": [
+     4,
+     5
+    ],
+    "sustained": [
+     4,
+     5
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1286",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     3,
+     8
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2H5NO2_rxn3685",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1095",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 6
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn5687",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0101",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn2550",
+   "decoys": {
+    "flicker": [
+     3,
+     9
+    ],
+    "sustained": [
+     1,
+     3
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn3108",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     7
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1318",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     5,
+     10
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0896",
+   "decoys": {
+    "flicker": [
+     0,
+     8
+    ],
+    "sustained": [
+     0,
+     8
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1149",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     0,
+     6
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7548",
+   "decoys": {
+    "flicker": [
+     3,
+     9
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4105",
+   "decoys": {
+    "flicker": null,
+    "sustained": null,
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": null,
+    "flicker-2": null,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": null,
+    "flicker2": null,
+    "jump": false
+   },
+   "tp": 5,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": null,
+   "sustainedTransient": null,
+   "artifact": {}
+  },
+  {
+   "id": "C2H3N3O2_rxn8548",
+   "decoys": {
+    "flicker": [
+     1,
+     2
+    ],
+    "sustained": [
+     2,
+     3
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H8N2O_rxn4060",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     2,
+     10
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn6192",
+   "decoys": {
+    "flicker": [
+     1,
+     9
+    ],
+    "sustained": [
+     2,
+     10
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1785",
+   "decoys": {
+    "flicker": [
+     1,
+     6
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn3103",
+   "decoys": {
+    "flicker": [
+     4,
+     5
+    ],
+    "sustained": [
+     4,
+     5
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 5,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0345",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     3,
+     8
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1151",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     3,
+     10
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn5689",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     3,
+     7
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8830",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn9303",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     4,
+     5
+    ],
+    "jump": 8
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 5,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7945",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn3101",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     7
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn2554",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     0,
+     6
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8826",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     6,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1156",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     3,
+     10
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn9059",
+   "decoys": {
+    "flicker": [
+     3,
+     9
+    ],
+    "sustained": [
+     2,
+     3
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1066",
+   "decoys": {
+    "flicker": [
+     4,
+     9
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7477",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     3,
+     7
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4117",
+   "decoys": {
+    "flicker": [
+     2,
+     6
+    ],
+    "sustained": [
+     3,
+     7
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8833",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1317",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     7
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8842",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     0,
+     7
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1275",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8836",
+   "decoys": {
+    "flicker": [
+     4,
+     8
+    ],
+    "sustained": [
+     3,
+     4
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1143",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     3,
+     10
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1148",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn2555",
+   "decoys": {
+    "flicker": [
+     3,
+     9
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7950",
+   "decoys": {
+    "flicker": [
+     3,
+     9
+    ],
+    "sustained": [
+     4,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8831",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     6,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1065",
+   "decoys": {
+    "flicker": [
+     4,
+     9
+    ],
+    "sustained": [
+     5,
+     10
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H8N2O_rxn4003",
+   "decoys": {
+    "flicker": [
+     0,
+     8
+    ],
+    "sustained": [
+     1,
+     9
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1281",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4103",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     2,
+     4
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0251",
+   "decoys": {
+    "flicker": [
+     5,
+     10
+    ],
+    "sustained": [
+     3,
+     5
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3HNO2_rxn0110",
+   "decoys": {
+    "flicker": [
+     4,
+     5
+    ],
+    "sustained": [
+     4,
+     5
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn6190",
+   "decoys": {
+    "flicker": [
+     4,
+     11
+    ],
+    "sustained": [
+     5,
+     6
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1827",
+   "decoys": {
+    "flicker": [
+     2,
+     9
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2HNO_rxn4440",
+   "decoys": {
+    "flicker": null,
+    "sustained": null,
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": null,
+    "flicker-2": null,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": null,
+    "flicker2": null,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": null,
+   "sustainedTransient": null,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1278",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1091",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4497",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2H3N3O2_rxn8549",
+   "decoys": {
+    "flicker": [
+     6,
+     9
+    ],
+    "sustained": [
+     1,
+     6
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1285",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2H5NO2_rxn3682",
+   "decoys": {
+    "flicker": [
+     0,
+     5
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 6
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7949",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     0,
+     1
+    ],
+    "jump": 6
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1321",
+   "decoys": {
+    "flicker": [
+     5,
+     10
+    ],
+    "sustained": [
+     3,
+     4
+    ],
+    "jump": 6
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0249",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn5688",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     6,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 1,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8839",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4518",
+   "decoys": {
+    "flicker": [
+     2,
+     9
+    ],
+    "sustained": [
+     3,
+     4
+    ],
+    "jump": 6
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn9661",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     1,
+     9
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4513",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     0,
+     6
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn3104",
+   "decoys": {
+    "flicker": [
+     2,
+     9
+    ],
+    "sustained": [
+     3,
+     10
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1086",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     1,
+     7
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2H5NO2_rxn1961",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H8N2O_rxn4002",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     5,
+     12
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4515",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     3,
+     4
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1322",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     5,
+     10
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn5693",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     4,
+     8
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn9083",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     5,
+     10
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0253",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn5967",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     3,
+     8
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn6189",
+   "decoys": {
+    "flicker": [
+     4,
+     11
+    ],
+    "sustained": [
+     3,
+     4
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2H5NO2_rxn1962",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     0,
+     7
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0100",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4110",
+   "decoys": {
+    "flicker": [
+     2,
+     6
+    ],
+    "sustained": [
+     0,
+     1
+    ],
+    "jump": 8
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2HNO_rxn4439",
+   "decoys": {
+    "flicker": [
+     2,
+     3
+    ],
+    "sustained": [
+     2,
+     3
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4123",
+   "decoys": {
+    "flicker": [
+     2,
+     6
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8832",
+   "decoys": {
+    "flicker": [
+     5,
+     9
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0107",
+   "decoys": {
+    "flicker": null,
+    "sustained": null,
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": null,
+    "flicker-2": null,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": null,
+    "flicker2": null,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": null,
+   "sustainedTransient": null,
+   "artifact": {}
+  },
+  {
+   "id": "C2HNO3_rxn1883",
+   "decoys": {
+    "flicker": null,
+    "sustained": null,
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": null,
+    "flicker-2": null,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": null,
+    "flicker2": null,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": null,
+   "sustainedTransient": null,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1830",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8884",
+   "decoys": {
+    "flicker": [
+     0,
+     9
+    ],
+    "sustained": [
+     2,
+     10
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1064",
+   "decoys": {
+    "flicker": [
+     0,
+     8
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1784",
+   "decoys": {
+    "flicker": [
+     1,
+     6
+    ],
+    "sustained": [
+     2,
+     8
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7960",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8834",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     4,
+     8
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1153",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2H3N3O2_rxn8551",
+   "decoys": {
+    "flicker": [
+     0,
+     8
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7954",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 8
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn10053",
+   "decoys": {
+    "flicker": [
+     5,
+     9
+    ],
+    "sustained": [
+     5,
+     9
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 6,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn8885",
+   "decoys": {
+    "flicker": [
+     0,
+     9
+    ],
+    "sustained": [
+     4,
+     11
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7936",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     3,
+     10
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn3105",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     7
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0252",
+   "decoys": {
+    "flicker": [
+     5,
+     9
+    ],
+    "sustained": [
+     1,
+     3
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3HNO2_rxn0109",
+   "decoys": {
+    "flicker": [
+     1,
+     6
+    ],
+    "sustained": [
+     0,
+     1
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7550",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     0,
+     1
+    ],
+    "jump": 6
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0103",
+   "decoys": {
+    "flicker": [
+     4,
+     9
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1319",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7941",
+   "decoys": {
+    "flicker": [
+     3,
+     9
+    ],
+    "sustained": [
+     4,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn2553",
+   "decoys": {
+    "flicker": [
+     0,
+     8
+    ],
+    "sustained": [
+     0,
+     8
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn9079",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4122",
+   "decoys": {
+    "flicker": [
+     2,
+     6
+    ],
+    "sustained": [
+     0,
+     1
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1828",
+   "decoys": {
+    "flicker": [
+     0,
+     7
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn5696",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     4,
+     8
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1092",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 6
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1144",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     3,
+     10
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7959",
+   "decoys": {
+    "flicker": [
+     1,
+     7
+    ],
+    "sustained": [
+     2,
+     8
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1154",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     2,
+     8
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4108",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     0,
+     6
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1789",
+   "decoys": {
+    "flicker": [
+     1,
+     6
+    ],
+    "sustained": [
+     2,
+     8
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn9082",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7957",
+   "decoys": {
+    "flicker": [
+     3,
+     9
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn6198",
+   "decoys": {
+    "flicker": [
+     2,
+     10
+    ],
+    "sustained": [
+     5,
+     6
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2H5NO2_rxn3684",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     0,
+     6
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0895",
+   "decoys": {
+    "flicker": [
+     0,
+     8
+    ],
+    "sustained": [
+     2,
+     9
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0346",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     3,
+     7
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn9080",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0104",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     2,
+     7
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn0099",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 3
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn3102",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     8
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1150",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     7
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn8967",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     2
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7942",
+   "decoys": {
+    "flicker": [
+     3,
+     9
+    ],
+    "sustained": [
+     4,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C2H5NO2_rxn3683",
+   "decoys": {
+    "flicker": [
+     4,
+     9
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn10054",
+   "decoys": {
+    "flicker": [
+     5,
+     9
+    ],
+    "sustained": [
+     0,
+     1
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7478",
+   "decoys": {
+    "flicker": [
+     5,
+     10
+    ],
+    "sustained": [
+     0,
+     1
+    ],
+    "jump": 7
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1084",
+   "decoys": {
+    "flicker": [
+     0,
+     6
+    ],
+    "sustained": [
+     1,
+     7
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7940",
+   "decoys": {
+    "flicker": [
+     2,
+     8
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 4
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7475",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     4,
+     9
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4121",
+   "decoys": {
+    "flicker": [
+     3,
+     7
+    ],
+    "sustained": [
+     0,
+     1
+    ],
+    "jump": 5
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn6197",
+   "decoys": {
+    "flicker": [
+     4,
+     11
+    ],
+    "sustained": [
+     5,
+     6
+    ],
+    "jump": 8
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 5,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn1787",
+   "decoys": {
+    "flicker": [
+     1,
+     6
+    ],
+    "sustained": [
+     3,
+     9
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn4498",
+   "decoys": {
+    "flicker": [
+     3,
+     8
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 2
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 3,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C5H5NO_rxn7059",
+   "decoys": {
+    "flicker": [
+     2,
+     7
+    ],
+    "sustained": [
+     4,
+     11
+    ],
+    "jump": 0
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": true,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 2,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  },
+  {
+   "id": "C3H5NO2_rxn2551",
+   "decoys": {
+    "flicker": [
+     4,
+     10
+    ],
+    "sustained": [
+     4,
+     10
+    ],
+    "jump": 1
+   },
+   "rejected": {
+    "flicker-1": true,
+    "flicker-2": true,
+    "jump": true,
+    "wrap": true
+   },
+   "wrapWithoutCell": false,
+   "controls": {
+    "flicker1": false,
+    "flicker2": false,
+    "jump": false
+   },
+   "tp": 4,
+   "fn": 0,
+   "exact": true,
+   "sustainedFound": true,
+   "sustainedTransient": true,
+   "artifact": {}
+  }
+ ]
+}

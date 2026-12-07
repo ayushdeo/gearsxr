@@ -61,6 +61,7 @@ type Filter = "all" | ReviewStatus;
 type AiState = "checking" | "ready" | "disconnected" | "busy" | "done" | "error";
 
 const CATEGORY_NAME: Record<ChapterCategory, string> = {
+  transient: "Transient",
   "h2-elimination": "H₂ elimination",
   "proton-transfer": "H transfer",
   "coordination-change": "Coordination change",

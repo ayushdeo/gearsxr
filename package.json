@@ -16,6 +16,7 @@
     "worker:secrets": "XDG_CONFIG_HOME=.wrangler/config WRANGLER_LOG_PATH=.wrangler/logs wrangler secret list",
     "bench": "tsx tools/benchmark/evaluate.ts",
     "test": "tsx --test tests/*.test.ts",
+    "decoys": "tsx tools/benchmark/decoys.ts",
     "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tools"
   },
   "devDependencies": {

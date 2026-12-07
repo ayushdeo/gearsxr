@@ -25,7 +25,7 @@ import { classifyChapter, coordinationLabel, localGraph, type ChapterCategory } 
 import type { Trajectory } from "./xyzParser";
 
 export const DETECTOR_NAME = "bond-diff";
-export const DETECTOR_VERSION = 5;
+export const DETECTOR_VERSION = 6;
 
 export interface DetectOptions {
   /** Frames a new bond state must hold before it counts as a change. */
@@ -285,7 +285,8 @@ function describe(group: BondChange[], symbols: string[]): { kind: ChapterKind; 
     const f = formed[0];
     const k = broken[0];
     if (key(f) === key(k)) {
-      return { kind: "rearrangement", label: `${pair(k)} bond breaks and re-forms` };
+      const label = k.frame <= f.frame ? `${pair(k)} bond breaks and re-forms` : `${pair(k)} bond forms and breaks again`;
+      return { kind: "rearrangement", label };
     }
     const shared = [f.a, f.b].find((atom) => atom === k.a || atom === k.b);
     if (shared !== undefined) {
@@ -306,6 +307,20 @@ function describe(group: BondChange[], symbols: string[]): { kind: ChapterKind; 
   }
 
   const kind: ChapterKind = broken.length === 0 ? "bond-form" : formed.length === 0 ? "bond-break" : "rearrangement";
+
+  // Every bond comes back to where it started: name the bonds and say which
+  // way each went first.
+  const brokenKeys = new Set(broken.map(key));
+  if (formed.length === broken.length && formed.every((c) => brokenKeys.has(key(c)))) {
+    const first = new Map<string, BondChange>();
+    for (const c of [...group].sort((x, y) => x.frame - y.frame)) if (!first.has(key(c))) first.set(key(c), c);
+    const breaksFirst = [...first.values()].filter((c) => !c.formed).map(pair);
+    const formsFirst = [...first.values()].filter((c) => c.formed).map(pair);
+    const parts = [];
+    if (breaksFirst.length) parts.push(`${joinList(breaksFirst)} ${breaksFirst.length === 1 ? "breaks and re-forms" : "break and re-form"}`);
+    if (formsFirst.length) parts.push(`${joinList(formsFirst)} ${formsFirst.length === 1 ? "forms and breaks again" : "form and break again"}`);
+    return { kind, label: parts.join(", ") };
+  }
   // Two H atoms that each lost a partner bond to each other: H2 forms.
   const brokenAtoms = new Set(broken.flatMap((c) => [c.a, c.b]));
   const h2 = formed.find((c) => symbols[c.a] === "H" && symbols[c.b] === "H" && brokenAtoms.has(c.a) && brokenAtoms.has(c.b));

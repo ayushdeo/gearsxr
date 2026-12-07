@@ -384,3 +384,37 @@ that wraps through a wall (3 Å for a 100 Å cell stretched 3% per frame), enoug
 Still open for 1.3: agreement with reviewers on at least 85% of categories needs the reviewed
 tobermorite set (milestone 1.7). Tests: `tests/coordination.test.ts`. Molecules are unchanged:
 the Transition1x check still passes.
+
+## Decoy test (Dec 2026, roadmap milestone 1.4)
+
+`npm run decoys -- bench/` (`tools/benchmark/decoys.ts`) adds 40 frames of the product held
+still to each of the 200 reactions, then injects decoys on bonds and atoms the reaction does
+not touch, at known frames. Results in [bench/decoys/report.md](../bench/decoys/report.md).
+
+| Decoy | Rejected | Same decoy with its filter off |
+|---|---|---|
+| A bond stretched to 1.3× its cutoff for 1 frame | 191 of 191 | 0% rejected (persistence 1 frame) |
+| The same for 2 frames | 191 of 191 | 0% (persistence 1 frame) |
+| An atom displaced 6 Å and left there | 200 of 200 | 0% (no jump rule) |
+| The molecule drifting through the walls of a 24 Å periodic box | 200 of 200 | 48.5% (cell ignored) |
+| **All** | **782 of 782 (100%)** | |
+
+With the decoys present, all 542 real bond changes are still found and all 200 reactions are
+recovered exactly. (Nine reactions have no bond the reaction leaves alone, so they get no
+flicker decoy.)
+
+**A decoy that passes on purpose.** A bond held just past its cutoff (1.1×) for 5 frames
+lasts longer than the 3-frame persistence rule, so it is reported, in 200 of 200 cases as one
+event. Such events, where every bond that breaks re-forms (or the reverse), now have their own
+category, `transient`, named for example "C2–H7 bond breaks and re-forms". This also covers the
+methane baseline's C–H vibrations and 61 of the 128 Ca events in the tobermorite tensile test
+(Ca ions that lose and regain the same oxygens).
+
+What this does and doesn't show:
+
+- The 1–2 frame flickers are rejected by construction (persistence 3 frames). The controls show
+  the filters are what does it. The harder noise is flicker that lasts longer, as in the
+  methane run; persistence in femtoseconds and two cutoffs are milestone 2.2.
+- **The model's "possible artifact" flag is not scored yet.** It needs Ollama, so run on the
+  laptop: `npm run decoys -- bench/ --models gemma2:9b,qwen2.5:7b`. The report then gives the
+  flag's recall on the sustained decoys and its precision against real reaction events.

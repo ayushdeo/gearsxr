@@ -67,6 +67,7 @@ npm run worker:dev   # room server (Cloudflare Worker) on :8787
 npm run worker:deploy  # deploy the room server
 npm test             # unit tests (claim checker, detector, periodic cells, LAMMPS dumps)
 npm run bench -- bench/ --check   # detector benchmark against its published numbers
+npm run decoys -- bench/          # decoy test: flickers, jumps, wall wraps (add --models for the artifact flag)
 ```
 
 Every push to this fork runs the type check, `npm test` and the benchmark check in GitHub

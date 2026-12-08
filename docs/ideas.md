@@ -73,7 +73,7 @@ roadmap tab of the literature review. Done so far: 0.1 CI, 0.2 LAMMPS dumps, 0.3
 0.4 baselines runnable, 1.1 periodic boundaries, 1.2 bonding rules for ionic solids, 1.3 coordination and bridge
 categories (reviewer agreement still to measure), 1.4 decoy test (the model's artifact flag
 still to score on the laptop), 1.5 a 100 ps thermal tobermorite run (model names still to
-check on the laptop).
+check on the laptop), 1.6 fix reaxff/species baseline on that run.
 
 Later: room sync of reviews, review from inside VR, an import for labels, and a hosted-model
 route through our own Worker.

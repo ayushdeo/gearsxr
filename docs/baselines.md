@@ -24,7 +24,8 @@ their outputs in one format so they can be compared.
 
 The tools define a bond differently (Chapters: distance below 1.2 × the sum of covalent radii;
 ReaxFF: bond order of at least 0.3), so they are not expected to agree exactly. This step makes
-the gap measurable; explaining it is milestone 1.6.
+the gap measurable. Milestone 1.6 explains it on the thermal tobermorite run: see
+[the species baseline section of benchmark.md](benchmark.md#species-baseline-on-the-thermal-run-dec-2026-roadmap-milestone-16).
 
 ## Run it
 

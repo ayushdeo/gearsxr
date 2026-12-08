@@ -1,0 +1,104 @@
+{
+ "atoms": 352,
+ "frames": 10001,
+ "ps": 100,
+ "persistenceFrames": 3,
+ "speciesOutRebuilt": {
+  "frames": 9835,
+  "of": 10001
+ },
+ "speciesOutOffset": {
+  "steps": 8000,
+  "start": 400000,
+  "offsets": {
+   "0": {
+    "agree": 195,
+    "of": 200
+   },
+   "1": {
+    "agree": 191,
+    "of": 199
+   },
+   "-1": {
+    "agree": 200,
+    "of": 200
+   }
+  }
+ },
+ "mostCommonSpecies": {
+  "speciesOut": {
+   "species": "Ca32H16O136Si48 ×1, H2O ×40",
+   "frames": 5513
+  },
+  "chapters": {
+   "species": "Ca32H48O152Si48 ×1, H2O ×24",
+   "frames": 9936
+  }
+ },
+ "speciesAgreement": {
+  "frames": 0,
+  "of": 10001
+ },
+ "speciesChangeFrames": {
+  "speciesOut": 3977,
+  "reaxffBonds": 3936,
+  "chapters": 31
+ },
+ "speciesChanges": {
+  "reaxff": {
+   "all": 5721,
+   "lasting": 1569,
+   "byPair": {
+    "Ca–O": 1569
+   }
+  },
+  "chapters": {
+   "all": 32,
+   "lasting": 16,
+   "byPair": {
+    "Ca–O": 16
+   }
+  }
+ },
+ "events": 2071,
+ "chaptersLastingChangesInEvents": {
+  "inEvents": 16,
+  "of": 16
+ },
+ "reaxffChangeReasons": {
+  "bonded in Chapters before and after: the bond order crosses 0.3 inside Chapters' distance cutoff": 1561,
+  "matched: a Chapters event changes the same bond": 8
+ },
+ "reaxffChangeReasonPairs": {
+  "bonded in Chapters before and after: the bond order crosses 0.3 inside Chapters' distance cutoff": {
+   "Ca–O": 1561
+  },
+  "matched: a Chapters event changes the same bond": {
+   "Ca–O": 8
+  }
+ },
+ "reaxffChangeDistanceMedian": {
+  "Ca–O": 2.596205028296965
+ },
+ "eventReasons": {
+  "both atoms stay in one ReaxFF molecule, so no species changes": 2063,
+  "ReaxFF's bond changes too, but does not last 3 frames": 3,
+  "matched: a lasting ReaxFF species change on the same bond": 3,
+  "the ReaxFF bond order stays on one side of 0.3 (the pair is bonded by distance only)": 2
+ },
+ "eventReasonCategories": {
+  "both atoms stay in one ReaxFF molecule, so no species changes": {
+   "coordination-change": 638,
+   "transient": 1425
+  },
+  "ReaxFF's bond changes too, but does not last 3 frames": {
+   "transient": 3
+  },
+  "matched: a lasting ReaxFF species change on the same bond": {
+   "transient": 3
+  },
+  "the ReaxFF bond order stays on one side of 0.3 (the pair is bonded by distance only)": {
+   "transient": 2
+  }
+ }
+}

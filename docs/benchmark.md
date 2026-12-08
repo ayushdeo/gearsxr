@@ -465,5 +465,60 @@ one), milestone 2.2. This run is now its test case.
 
 Still open for 1.5: the pass test is that at least 80% of the model names are checkable against
 the detected bonds. That needs Ollama, so it runs on the laptop:
-`npx tsx tools/thermal/report.ts tobermorite-300K.dump bench/thermal/tobermorite-300K --models gemma2:9b,qwen2.5:7b`
-(make the dump first with `python tools/thermal/run_tobermorite.py`).
+`npx tsx tools/thermal/report.ts tools/thermal/work/tobermorite-300K.dump.gz bench/thermal/tobermorite-300K --models gemma2:9b,qwen2.5:7b`.
+The report reads the dump gzipped, so the 54 MB `.gz` can be copied in instead of rerunning
+LAMMPS (`python tools/thermal/run_tobermorite.py`, 2.4 h on 4 threads).
+
+## Species baseline on the thermal run (Dec 2026, roadmap milestone 1.6)
+
+The same 100 ps tobermorite run, read by LAMMPS's `fix reaxff/species` and by Chapters, with a
+reason for every difference. Results in
+[bench/thermal/species-baseline/report.md](../bench/thermal/species-baseline/report.md).
+
+`fix reaxff/species` only writes molecule counts. To see which atoms a species change involves,
+`tools/thermal/rerun_bonds.py` re-reads the dump with LAMMPS `rerun` and writes ReaxFF's own
+bonds (bond order ≥ 0.3, the cutoff `fix reaxff/species` uses) for every frame (8 min).
+`tools/thermal/species_baseline.ts` then compares the two bond graphs. A species change is a
+bond that joins two molecules or splits one. It is lasting if the old state held for 3 frames
+and the new one holds for 3 frames, the same rule as Chapters' persistence.
+
+**Check first: are the per-atom bonds the ones `fix reaxff/species` used?** The rebuilt counts
+equal `species.out` on 9,835 of 10,001 frames. The other 166 come from timing.
+`tools/thermal/species_offset.py` continues the run for 8,000 steps and saves every step.
+`species.out` at step N equals the species recomputed from the positions at step N−1 in 200 of 200
+cases, but those at step N in only 195. So the counts are one MD step (0.25 fs) behind the dump.
+ReaxFF's species change 5,721 times in 400,000 steps (1.4% of steps), in line with the 1.7% of
+frames that differ.
+
+| | fix reaxff/species | Chapters |
+|---|---|---|
+| What a bond is | ReaxFF bond order ≥ 0.3 | distance rules (Ca–O up to 3.10 Å) |
+| Usual species list | framework + 40 H₂O | framework with 16 waters attached + 24 H₂O |
+| Lasting species changes | 1,569 (15.7 per ps), all Ca–O | 16 (0.16 per ps), all Ca–O |
+| Events of any kind | | 2,071 (20.7 per ps) |
+
+Every difference has a reason:
+
+- **1,561 of 1,569 ReaxFF species changes (99.5%)** are Ca–O bonds whose bond order crosses 0.3
+  (at a median of 2.60 Å) while the atoms stay inside Chapters' 3.10 Å cutoff. ReaxFF counts
+  such a water as part of the framework at one moment and free at the next, so the framework's
+  formula changes about 16 times per ps. Chapters keeps that water
+  bonded throughout. The other 8 are matched by Chapters events on the same bond.
+- **2,063 of 2,071 Chapters events (99.6%)** cannot change a species in ReaxFF's view: both
+  atoms belong to the one framework molecule before and after. Species tracking cannot see these at all. They are the Ca
+  coordination changes that milestone 1.3 names. Of the other 8, 3 match a lasting ReaxFF
+  species change. In 3, ReaxFF's bond changes too but for under 3 frames. The last 2 are bonded
+  by distance only (the bond order never reaches 0.3).
+- All 16 of Chapters' own lasting species changes are part of a Chapters event.
+- ReaxFF also gives bond orders ≥ 0.3 between Ca ions (3 bonds in the first frame, 22,714
+  changes over the run). Chapters' rules never bond metal to metal. These bonds join Ca that are
+  already in the framework, so no species changes come from them.
+
+So for a solid with ionic bonds the two tools measure different things. Species counts depend
+on where the bond-order cutoff falls inside the Ca–O coordination shell, and they miss events
+inside the framework entirely. Chapters tracks coordination. For gases, where nearly every
+reaction changes species, the comparison is milestone 3.2.
+
+Run it: `python tools/thermal/rerun_bonds.py`, `python tools/thermal/species_offset.py`, then
+`npx tsx tools/thermal/species_baseline.ts tools/thermal/work bench/thermal/species-baseline`.
+Parser tests: `tests/species.test.ts`.

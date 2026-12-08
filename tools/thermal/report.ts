@@ -7,6 +7,7 @@
 // Writes <out dir>/report.md and report.json.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
 import { suggestChapterLabels } from "../../src/chapterAI";
 import { checkClaims } from "../../src/chapterClaims";
@@ -40,7 +41,8 @@ const count = <T extends string>(items: T[]) => {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const t = await parseLammpsDump(new Blob([readFileSync(args.input)]));
+  const raw = readFileSync(args.input);
+  const t = await parseLammpsDump(new Blob([args.input.endsWith(".gz") ? gunzipSync(raw) : raw]));
   const started = performance.now();
   const events = detectBondEvents(t);
   const seconds = (performance.now() - started) / 1000;

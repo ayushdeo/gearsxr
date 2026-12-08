@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { VRButton } from "three/examples/jsm/webxr/VRButton.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { parseExtendedXYZ, type ParseProgress, type Trajectory } from "./xyzParser";
+import { parseReviewSet } from "./reviewSet";
 import { looksLikeLammpsDump, MissingTypeMapError, parseLammpsDump } from "./lammpsDump";
 import { parseCubeVolume, type CubeVolume } from "./cubeParser";
 import { elementName, symbolForAtomicNumber } from "./elements";
@@ -1123,9 +1124,38 @@ async function loadTrajectoryFromUrl(url: string, broadcastState = true) {
   }
 }
 
+/**
+ * A file picked or dropped by the user: a review set (.json) restricts the
+ * Chapters panel to its events; a gzipped trajectory (.gz) is decompressed
+ * first; anything else loads as a trajectory.
+ */
+async function openLocalFile(file: File) {
+  if (/\.json$/i.test(file.name)) {
+    const set = parseReviewSet(await file.text());
+    if (!set) {
+      statusEl.textContent = "This JSON file is not a review set.";
+      return;
+    }
+    chaptersPanel.setReviewSet(set);
+    statusEl.textContent = `Review set "${set.name}": ${set.events.length} events from ${set.trajectory.name}.` + (playback ? "" : " Now load that trajectory.");
+    return;
+  }
+  if (/\.gz$/i.test(file.name)) {
+    statusEl.textContent = "Decompressing...";
+    try {
+      const blob = await new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).blob();
+      file = new File([blob], file.name.replace(/\.gz$/i, ""));
+    } catch (err) {
+      statusEl.textContent = `Error: could not decompress ${file.name}: ${(err as Error).message}`;
+      return;
+    }
+  }
+  void loadTrajectoryFile(file, null, true);
+}
+
 fileInput.addEventListener("change", () => {
   const file = fileInput.files?.[0];
-  if (file) loadTrajectoryFile(file, null, true);
+  if (file) void openLocalFile(file);
 });
 
 // Drag-and-drop fallback: doesn't depend on the native file-picker dialog,
@@ -1142,7 +1172,7 @@ window.addEventListener("drop", (e) => {
   e.preventDefault();
   uiEl.style.outline = "none";
   const file = e.dataTransfer?.files?.[0];
-  if (file) loadTrajectoryFile(file, null, true);
+  if (file) void openLocalFile(file);
 });
 
 exampleSelect.addEventListener("change", () => {

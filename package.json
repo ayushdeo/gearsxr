@@ -17,7 +17,9 @@
     "bench": "tsx tools/benchmark/evaluate.ts",
     "test": "tsx --test tests/*.test.ts",
     "decoys": "tsx tools/benchmark/decoys.ts",
-    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tools"
+    "typecheck": "tsc --noEmit -p . && tsc --noEmit -p tools",
+    "review:set": "tsx tools/review/make_set.ts",
+    "review:agreement": "tsx tools/review/agreement.ts"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260626.1",

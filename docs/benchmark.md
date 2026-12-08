@@ -522,3 +522,27 @@ reaction changes species, the comparison is milestone 3.2.
 Run it: `python tools/thermal/rerun_bonds.py`, `python tools/thermal/species_offset.py`, then
 `npx tsx tools/thermal/species_baseline.ts tools/thermal/work bench/thermal/species-baseline`.
 Parser tests: `tests/species.test.ts`.
+
+## Reviewed tobermorite set (Dec 2026, roadmap milestone 1.7): ready for reviewers
+
+Pass test: at least 100 events, each reviewed by at least 2 people from the group, Cohen's
+κ ≥ 0.6 on accept or reject, and the set exported. The tools are done. The reviews themselves
+are the group's to do: see [review-guide.md](review-guide.md).
+
+- **The set:** [bench/review/tobermorite-300K/review-set.json](../bench/review/tobermorite-300K/review-set.json),
+  120 of the 2,071 events from the 100 ps run (72 transient, 48 coordination changes). It is
+  stratified by category, with shares proportional to the square root of each category's count,
+  and drawn with seed 1 (`tools/review/make_set.ts`). It records the trajectory's SHA-256 and the
+  detector version and settings.
+- **The viewer:** loading a set's `.json` limits the Chapters panel to its events. Export then
+  writes the set's name and asks for the reviewer's name. Reviewers can correct the category,
+  which gives the second half of 1.3. The viewer also opens `.gz` trajectories now.
+- **The agreement:** `tools/review/agreement.ts` reads the reviewers' exports and gives Cohen's κ
+  for each pair (Fleiss' κ for three or more), the 1.3 category check, and a table of
+  disagreements. It writes `reviewed-set.json`, the data set with every decision and the
+  consensus.
+
+Checked: `tests/review.test.ts` tests κ on textbook examples (Cohen 0.40, Fleiss 0.210), the
+sampler (stratified, reproducible) and the agreement on two synthetic reviewers. In a browser
+(Playwright), the gzipped dump loads with the set in either order, all 120 set events are
+found, and the export carries the decisions, a corrected category and the reviewer's name.

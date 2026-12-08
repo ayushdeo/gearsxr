@@ -20,9 +20,10 @@ import {
   type TrajectoryInfo,
 } from "./chapterStore";
 import { listModels, loadLlmSettings, saveLlmSettings, suggestChapterLabels, type LlmSettings } from "./chapterAI";
-import { bracketFrames, type ChapterCategory } from "./chapterChemistry";
+import { bracketFrames, CHAPTER_CATEGORIES, type ChapterCategory } from "./chapterChemistry";
 import { bondCutoff } from "./bonds";
 import type { ChapterHighlight } from "./chapterHighlight";
+import type { ReviewSet } from "./reviewSet";
 import type { Trajectory } from "./xyzParser";
 
 export interface ChaptersPanelOptions {
@@ -151,6 +152,11 @@ export class ChaptersPanel {
   private autoTried = false;
   private scanning: number | null = null;
   private notice = "";
+  /** When set, only its events are listed, and its detector options apply. */
+  private reviewSet: ReviewSet | null = null;
+  private missingFromSet = 0;
+  /** The last detection's events and options, so a review set can be applied without rescanning. */
+  private lastEvents: { events: DetectedEvent[]; options: string } | null = null;
 
   constructor(opts: ChaptersPanelOptions) {
     this.opts = opts;
@@ -209,6 +215,7 @@ export class ChaptersPanel {
     this.cancel();
     this.trajectory = trajectory;
     this.chapters = [];
+    this.lastEvents = null;
     this.selectedIndex = -1;
     this.notice = "";
     this.autoTried = false;
@@ -229,6 +236,18 @@ export class ChaptersPanel {
     if (token !== this.token || !this.info) return;
     this.info.sha256 = sha256;
     await this.detect();
+  }
+
+  /** Loads a review set (or clears it with null) and re-runs detection with its options. */
+  setReviewSet(set: ReviewSet | null) {
+    this.reviewSet = set;
+    if (set) {
+      this.detectOptions = { ...DEFAULT_DETECT_OPTIONS, ...set.detector.options };
+      this.opts.persistInput.value = String(this.detectOptions.minPersistFrames);
+    }
+    if (this.trajectory && this.lastEvents?.options === JSON.stringify(this.detectOptions)) this.applyEvents(this.lastEvents.events);
+    else if (this.trajectory) void this.detect();
+    else this.render();
   }
 
   hide() {
@@ -309,12 +328,25 @@ export class ChaptersPanel {
     this.worker?.terminate();
     this.worker = null;
     this.scanning = null;
+    this.opts.detectBtn.disabled = false;
+    this.lastEvents = { events, options: JSON.stringify(this.detectOptions) };
+    this.applyEvents(events);
+  }
 
+  /** Shows detected events: the review set's only, when one is loaded, with any saved reviews. */
+  private applyEvents(events: DetectedEvent[]) {
+    const info = this.info;
+    if (!info) return;
     this.chapters = toChapters(events);
+    this.missingFromSet = 0;
+    if (this.reviewSet) {
+      const wanted = new Set(this.reviewSet.events);
+      this.chapters = this.chapters.filter((c) => wanted.has(c.id));
+      this.missingFromSet = wanted.size - this.chapters.length;
+    }
     const restored = restoreReviews(info, this.chapters);
     this.selectedIndex = -1;
     this.opts.highlight.show(null);
-    this.opts.detectBtn.disabled = false;
     this.notice = restored > 0 ? `Restored ${restored} saved review${restored === 1 ? "" : "s"}` : "";
     this.render();
     // Keep the assistant's button label in step with whether names exist.
@@ -516,11 +548,20 @@ export class ChaptersPanel {
 
   private exportLabels() {
     if (!this.info || this.chapters.length === 0) return;
-    const doc = buildExport(this.info, this.detectOptions, this.chapters, this.opts.annotator());
+    // Review-set exports are pooled by reviewer, so ask for the name that goes in the file.
+    let annotator = this.opts.annotator();
+    if (this.reviewSet) {
+      const answer = window.prompt("Your name, as it should appear in the review data:", annotator);
+      if (answer === null || !answer.trim()) return;
+      annotator = answer.trim();
+    }
+    const doc = buildExport(this.info, this.detectOptions, this.chapters, annotator, this.reviewSet?.name);
     const blob = new Blob([JSON.stringify(doc, null, 2)], { type: "application/json" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `${this.info.name.replace(/\.[^.]+$/, "") || "trajectory"}.chapters.json`;
+    const base = this.info.name.replace(/\.[^.]+$/, "") || "trajectory";
+    const who = annotator.replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+    link.download = this.reviewSet ? `${base}.${this.reviewSet.name}.${who}.chapters.json` : `${base}.chapters.json`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
@@ -574,6 +615,17 @@ export class ChaptersPanel {
       parts.push(a, r);
     }
     if (this.notice) parts.push(el("span", undefined, this.notice));
+    if (this.reviewSet) {
+      const set = el("span", undefined, `Review set "${this.reviewSet.name}"${this.scanning === null ? `: ${n} events` : ""}. `);
+      const sha = this.reviewSet.trajectory.sha256;
+      if (sha && this.info.sha256 && sha !== this.info.sha256) set.append("This is not the file the set was made from. ");
+      if (this.missingFromSet > 0) set.append(`${this.missingFromSet} of its events were not found (a different file or detector version). `);
+      const leave = el("button", "btn link", "Show all events");
+      leave.type = "button";
+      leave.addEventListener("click", () => this.setReviewSet(null));
+      set.append(leave);
+      parts.push(set);
+    }
     progressTextEl.replaceChildren(...parts);
     for (const svg of Array.from(progressTextEl.querySelectorAll("svg"))) {
       svg.setAttribute("width", "12");
@@ -646,7 +698,7 @@ export class ChaptersPanel {
 
     const title = el("span", "chRowTitle", displayLabel(chapter));
     title.title = displayLabel(chapter);
-    const meta = el("span", "chRowMeta", `${CATEGORY_NAME[chapter.category] ?? chapter.category} · ${frameRange(chapter)} · ${nameSource(chapter)}`);
+    const meta = el("span", "chRowMeta", `${CATEGORY_NAME[chapter.humanCategory ?? chapter.category] ?? chapter.category} · ${frameRange(chapter)} · ${nameSource(chapter)}`);
     head.append(status, title, meta);
     if (chapter.ai?.artifact) {
       const warn = el("span", "chWarn");
@@ -698,7 +750,7 @@ export class ChaptersPanel {
     const head = el("div", "chInspectorHead");
     head.append(
       el("h3", "chInspectorTitle", displayLabel(chapter)),
-      el("div", "chInspectorMeta", `${CATEGORY_NAME[chapter.category] ?? chapter.category} · ${frameRange(chapter)} · ${chapter.atoms.length} atoms`),
+      el("div", "chInspectorMeta", `${CATEGORY_NAME[chapter.humanCategory ?? chapter.category] ?? chapter.category} · ${frameRange(chapter)} · ${chapter.atoms.length} atoms`),
     );
     const state = el("span", `chDecisionState ${chapter.status}`);
     state.append(
@@ -724,10 +776,15 @@ export class ChaptersPanel {
       el("p", "chText", `Detector's description: ${chapter.label}`),
     );
     const { before, after } = bracketFrames(this.trajectory, chapter, this.detectOptions.minPersistFrames);
-    const bonds = [
-      ...chapter.formed.map((pair) => ({ pair, formed: true })),
-      ...chapter.broken.map((pair) => ({ pair, formed: false })),
-    ];
+    // A bond that flips several times within one event is listed once, with how often.
+    const bonds: Array<{ pair: BondPair; formed: boolean; times: number }> = [];
+    for (const [list, formed] of [[chapter.formed, true], [chapter.broken, false]] as const) {
+      for (const pair of list) {
+        const same = bonds.find((b) => b.formed === formed && b.pair[0] === pair[0] && b.pair[1] === pair[1]);
+        if (same) same.times++;
+        else bonds.push({ pair, formed, times: 1 });
+      }
+    }
     const table = el("table", "bondTable");
     const caption = el("caption", undefined, `Bond changes, distances in ångström before (frame ${before}) and after (frame ${after}), with each pair's bonding cutoff`);
     caption.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)";
@@ -749,10 +806,10 @@ export class ChaptersPanel {
     thead.append(hr);
     const tbody = el("tbody");
     const shown = this.showAllBonds ? bonds : bonds.slice(0, BOND_ROWS);
-    for (const { pair, formed } of shown) {
+    for (const { pair, formed, times } of shown) {
       const tr = el("tr");
       const change = el("td");
-      const tag = el("span", `chg ${formed ? "formed" : "broken"}`, formed ? "+ Formed" : "− Broken");
+      const tag = el("span", `chg ${formed ? "formed" : "broken"}`, `${formed ? "+ Formed" : "− Broken"}${times > 1 ? ` ×${times}` : ""}`);
       change.append(tag);
       tr.append(
         change,
@@ -872,7 +929,26 @@ export class ChaptersPanel {
     clear.addEventListener("click", () => this.review("pending"));
     foot.append(el("span", "chTextSecondary", "Decisions save automatically."), clear);
 
-    decision.append(nameField, noteField, bar, foot);
+    const categoryField = el("div", "chField");
+    const categoryLabel = el("label", undefined, "Category (change it only if the detector's is wrong)");
+    categoryLabel.htmlFor = `chCategory-${id}`;
+    const category = el("select");
+    category.id = `chCategory-${id}`;
+    for (const value of CHAPTER_CATEGORIES) {
+      const option = el("option", undefined, value === chapter.category ? `${CATEGORY_NAME[value]} (detector)` : CATEGORY_NAME[value]);
+      option.value = value;
+      category.append(option);
+    }
+    category.value = chapter.humanCategory ?? chapter.category;
+    category.addEventListener("change", () => {
+      const value = category.value as ChapterCategory;
+      chapter.humanCategory = value === chapter.category ? null : value;
+      this.persist();
+      this.render();
+    });
+    categoryField.append(categoryLabel, category);
+
+    decision.append(nameField, categoryField, noteField, bar, foot);
     inspector.append(decision);
   }
 }

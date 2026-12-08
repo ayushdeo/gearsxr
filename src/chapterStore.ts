@@ -21,6 +21,8 @@ export interface Chapter extends DetectedEvent {
   status: ReviewStatus;
   /** Scientist's label; null keeps the detector's label. */
   humanLabel: string | null;
+  /** Scientist's category when the detector's is wrong; null keeps the detector's. */
+  humanCategory: ChapterCategory | null;
   note: string;
   reviewedAt: string | null;
   /** Model suggestion (label, category, artifact flag); never sets status. */
@@ -41,6 +43,8 @@ export interface ChaptersExport {
   version: 1;
   exportedAt: string;
   annotator: string;
+  /** Name of the review set these events come from, if one was loaded. */
+  reviewSet?: string;
   trajectory: TrajectoryInfo;
   detector: { name: string; version: number; options: DetectOptions };
   summary: Record<ReviewStatus, number>;
@@ -56,6 +60,7 @@ export interface ChaptersExport {
     detectorLabel: string;
     ai: AiSuggestion | null;
     humanLabel: string | null;
+    humanCategory: ChapterCategory | null;
     status: ReviewStatus;
     note: string;
     reviewedAt: string | null;
@@ -77,6 +82,7 @@ export function toChapters(events: DetectedEvent[]): Chapter[] {
     id: chapterId(event),
     status: "pending",
     humanLabel: null,
+    humanCategory: null,
     note: "",
     reviewedAt: null,
     ai: null,
@@ -98,13 +104,13 @@ function storageKey(info: TrajectoryInfo) {
   return STORAGE_PREFIX + (info.sha256 ?? `${info.name}:${info.sizeBytes}:${info.numAtoms}x${info.numFrames}`);
 }
 
-type SavedReview = Pick<Chapter, "status" | "humanLabel" | "note" | "reviewedAt" | "ai">;
+type SavedReview = Pick<Chapter, "status" | "humanLabel" | "humanCategory" | "note" | "reviewedAt" | "ai">;
 
 export function saveReviews(info: TrajectoryInfo, chapters: Chapter[]) {
   const reviews: Record<string, SavedReview> = {};
   for (const c of chapters) {
-    if (c.status === "pending" && c.humanLabel === null && !c.note && !c.ai) continue;
-    reviews[c.id] = { status: c.status, humanLabel: c.humanLabel, note: c.note, reviewedAt: c.reviewedAt, ai: c.ai };
+    if (c.status === "pending" && c.humanLabel === null && c.humanCategory === null && !c.note && !c.ai) continue;
+    reviews[c.id] = { status: c.status, humanLabel: c.humanLabel, humanCategory: c.humanCategory, note: c.note, reviewedAt: c.reviewedAt, ai: c.ai };
   }
   try {
     if (Object.keys(reviews).length === 0) localStorage.removeItem(storageKey(info));
@@ -125,7 +131,7 @@ export function restoreReviews(info: TrajectoryInfo, chapters: Chapter[]): numbe
   for (const c of chapters) {
     const saved = reviews[c.id];
     if (!saved) continue;
-    Object.assign(c, { ...saved, ai: saved.ai ?? null });
+    Object.assign(c, { ...saved, ai: saved.ai ?? null, humanCategory: saved.humanCategory ?? null });
     restored++;
   }
   return restored;
@@ -136,6 +142,7 @@ export function buildExport(
   options: DetectOptions,
   chapters: Chapter[],
   annotator: string,
+  reviewSet?: string,
 ): ChaptersExport {
   const summary: Record<ReviewStatus, number> = { pending: 0, accepted: 0, rejected: 0 };
   for (const c of chapters) summary[c.status]++;
@@ -144,6 +151,7 @@ export function buildExport(
     version: 1,
     exportedAt: new Date().toISOString(),
     annotator,
+    ...(reviewSet ? { reviewSet } : {}),
     trajectory: info,
     detector: { name: DETECTOR_NAME, version: DETECTOR_VERSION, options },
     summary,
@@ -159,6 +167,7 @@ export function buildExport(
       detectorLabel: c.label,
       ai: c.ai,
       humanLabel: c.humanLabel,
+      humanCategory: c.humanCategory,
       status: c.status,
       note: c.note,
       reviewedAt: c.reviewedAt,

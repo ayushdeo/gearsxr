@@ -25,6 +25,7 @@ GEARS XR (Extended Reality) is a browser-based molecular dynamics trajectory vie
 - Measure distances (2 atoms) and angles (3 atoms) on desktop and in VR.
 - Choose bundled 360-degree VR backgrounds.
 - Enter VR through WebXR; grab, move, and scale the molecule with controllers.
+- Review sets: load a set's `.json` to review a fixed list of events with others, then measure agreement (Cohen's κ) and export the reviewed set; see [docs/review-guide.md](docs/review-guide.md).
 - Join a lightweight multiuser room that shares trajectory URL, frame, playback, and view state through a short room code.
 
 ## Quick Start
@@ -50,7 +51,7 @@ For extended XYZ files, the parser reads `Properties=...` metadata to find speci
 
 ### LAMMPS dumps
 
-Text dumps from `dump custom` or `dump atom` (`.dump`, `.lammpstrj`, or any file starting with `ITEM: TIMESTEP`). Positions are read from `x y z`, `xu yu zu`, `xs ys zs` or `xsu ysu zsu`; the box, orthogonal or triclinic, becomes the periodic cell. Atoms are kept in atom-ID order, so the dump needs an `id` column. Elements come from an `element` column (`dump_modify ... element Ca Si O H`); without one, the viewer asks once which element each atom type is (e.g. `1=Ca 2=Si 3=O 4=H`) and remembers the answer. The number of atoms must stay the same in every frame. For exact positions, write floats with more digits than LAMMPS's default six (`dump_modify ... format float %.10g`).
+Text dumps from `dump custom` or `dump atom` (`.dump`, `.lammpstrj`, or any file starting with `ITEM: TIMESTEP`). Positions are read from `x y z`, `xu yu zu`, `xs ys zs` or `xsu ysu zsu`; the box, orthogonal or triclinic, becomes the periodic cell. Atoms are kept in atom-ID order, so the dump needs an `id` column. Elements come from an `element` column (`dump_modify ... element Ca Si O H`); without one, the viewer asks once which element each atom type is (e.g. `1=Ca 2=Si 3=O 4=H`) and remembers the answer. The number of atoms must stay the same in every frame. Gzipped dumps (`.gz`) open directly. For exact positions, write floats with more digits than LAMMPS's default six (`dump_modify ... format float %.10g`).
 
 ### Gaussian Cube (volumetric)
 

@@ -418,3 +418,52 @@ What this does and doesn't show:
 - **The model's "possible artifact" flag is not scored yet.** It needs Ollama, so run on the
   laptop: `npm run decoys -- bench/ --models gemma2:9b,qwen2.5:7b`. The report then gives the
   flag's recall on the sustained decoys and its precision against real reaction events.
+
+## Thermal tobermorite run (Dec 2026, roadmap milestone 1.5)
+
+`tools/thermal/run_tobermorite.py` builds a 352-atom repeating cell of tobermorite (a quarter
+of the tensile-test example, 32 Ca, 48 Si, 39 water molecules) and runs it with LAMMPS ReaxFF.
+The ReaxFF Ca/Si/O/H force field is by Manzano, Pellenq, Ulm, Buehler and van Duin (J. Am.
+Chem. Soc. 2012). The script downloads it from a public repository at a fixed commit and does
+not commit it.
+
+The run: minimization, then 10 ps NPT (triclinic) at 300 K and 1 atm, then 100 ps NVT
+production at 300 K with a 0.25 fs step and a frame every 10 fs (10,001 frames). It took
+2.4 h on 4 OpenMP threads. Over production the mean temperature is 299.7 K. ReaxFF shrinks
+the cell by 11% (4,231 → 3,778 Å³). The mean pressure is +0.38 GPa (standard deviation 1.36 GPa,
+which is normal for a 352-atom cell).
+Report: `npx tsx tools/thermal/report.ts <dump> bench/thermal/tobermorite-300K`, results in
+[bench/thermal/tobermorite-300K/report.md](../bench/thermal/tobermorite-300K/report.md).
+The dump (129 MB) is not committed.
+
+| Measure | Value |
+|---|---|
+| Events | 2,071 (20.7 per ps) |
+| Bond type changed | Ca–O only (7,834 bond changes); no Si–O bond breaks at 300 K |
+| Categories | transient 69%, coordination change 31% |
+| Event duration, median | 280 fs |
+| Detector time | 23 s for 10,001 frames (153,000 atom-frames per second) |
+
+Only Ca–O bonds change, which is the right chemistry: the silicate chains stay whole at room
+temperature, and Ca ions trade oxygens with their neighbors and with water. LAMMPS's own
+`fix reaxff/species` (written to `species.out` in the same run, the baseline for 1.6) agrees:
+the framework stays one molecule all run, and it shows water joining and leaving it.
+
+**The noise is long-lived.** Changing how long a bond change must last before it counts:
+
+| Persistence | Events per ps | Transient |
+|---|---|---|
+| 3 frames (30 fs, the default) | 20.7 | 69% |
+| 5 frames (50 fs) | 20.9 | 66% |
+| 10 frames (100 fs) | 20.7 | 62% |
+| 20 frames (200 fs) | 17.6 | 25% |
+
+Most events are Ca–O distances that cross the 3.10 Å cutoff and come back within a few hundred
+femtoseconds. Persistence alone hardly removes them until 200 fs, and by then it also merges
+real events. The fix is two cutoffs (a bond breaks above one distance and forms below a smaller
+one), milestone 2.2. This run is now its test case.
+
+Still open for 1.5: the pass test is that at least 80% of the model names are checkable against
+the detected bonds. That needs Ollama, so it runs on the laptop:
+`npx tsx tools/thermal/report.ts tobermorite-300K.dump bench/thermal/tobermorite-300K --models gemma2:9b,qwen2.5:7b`
+(make the dump first with `python tools/thermal/run_tobermorite.py`).

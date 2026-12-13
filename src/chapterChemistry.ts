@@ -13,6 +13,7 @@
 // within one event, so nothing changes in the end) comes first of all; the
 // key has no such category because it compares only the end points.
 
+import type { CoordinationContext } from "./chapterClaims";
 import { computeBonds, isIonicCation } from "./bonds";
 import { separation } from "./cell";
 import type { BondPair } from "./chapterDetect";
@@ -175,6 +176,16 @@ export function neighborContext(trajectory: Trajectory, event: ChapterGeometry, 
     bonded_before: neighbors(graph.before, atom),
     bonded_after: neighbors(graph.after, atom),
   }));
+}
+
+/** What the claim checker needs to test coordination claims about this event. */
+export function claimContext(trajectory: Trajectory, event: ChapterGeometry, graph: LocalGraph): CoordinationContext {
+  const frame = event.startFrame;
+  return {
+    symbol: (atom) => symbolAt(trajectory, frame, atom),
+    ligand: (atom, when) => ligandKind(trajectory, frame, atom, when === "before" ? graph.before : graph.after),
+    neighborsBefore: (atom) => graph.before.filter(([a, b]) => a === atom || b === atom).length,
+  };
 }
 
 /** What a neighbor is in a bond graph: water (O with 2 H), hydroxyl (1 H), framework O, or its element. */

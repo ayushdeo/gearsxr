@@ -13,8 +13,28 @@
 //               X and Y form H2|a bond, X breaks its bond(s) with Y (and Z)
 //   pairs       any other "A-B" takes the nearest verb: break/cleave/open/lose
 //               means broken, form/close means formed
+//   coordination (with a CoordinationContext, for ions such as Ca):
+//               X goes from 7 to 5 neighbors / coordination drops from 7 to 5,
+//               X becomes 8-coordinate,
+//               X gains|loses|picks up|releases (N) water|hydroxyl|framework O|O|neighbor(s),
+//               "loses 3 O (1 hydroxyl, 2 framework O)" (each count checked),
+//               X loses (and regains) O286, O286 leaves|detaches from|joins Ca81,
+//               X-Y bond flickers|oscillates (breaks and re-forms in the event)
 // Labels without any atom name are "vague"; labels with names but no
 // recognizable claim are "unchecked". Neither counts as correct.
+
+/**
+ * What the checker needs to test coordination claims, from the bond graphs
+ * around the event (chapterChemistry.claimContext).
+ */
+export interface CoordinationContext {
+  /** Element of an atom, e.g. "Ca". */
+  symbol(atom: number): string;
+  /** What a neighbor is: "water", "hydroxyl", "framework O", or its element; before the event for lost neighbors, after it for gained ones. */
+  ligand(atom: number, when: "before" | "after"): string;
+  /** Bonded neighbors of an atom just before the event. */
+  neighborsBefore(atom: number): number;
+}
 
 export interface ClaimResult {
   claims: number;
@@ -33,7 +53,32 @@ const TRANSFER_VERB = String.raw`(?:proton\s+transfer|hydrogen\s+transfer|transf
 const num = (name: string) => Number(name.replace(/^[A-Za-z]+/, ""));
 const isH = (name: string) => /^H\d+$/.test(name);
 
-export function checkClaims(rawLabel: string, formed: [number, number][], broken: [number, number][]): ClaimResult {
+const NUMBER_WORDS: Record<string, number> = {
+  a: 1, an: 1, one: 1, single: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
+};
+const NUM = String.raw`(\d+|an?|one|single|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)`;
+const toNumber = (word: string) => (/^\d+$/.test(word) ? Number(word) : NUMBER_WORDS[word.toLowerCase()]);
+/** Ligand words and the kind each names; "O" is any oxygen, "any" any neighbor. */
+const KINDS: Array<[RegExp, string]> = [
+  [/^(?:water(?:\s+molecules?)?s?|H2O|aqua)$/i, "water"],
+  [/^(?:hydroxyl(?:\s+groups?)?s?|hydroxides?|OH(?:\s+groups?)?)$/i, "hydroxyl"],
+  [/^(?:(?:framework|bridging|lattice|silicate|structural)\s+(?:O|oxygens?)(?:\s+atoms?)?)$/i, "framework O"],
+  [/^(?:O|oxygens?)(?:\s+atoms?)?$/i, "O"],
+  [/^(?:neighbou?rs?|ligands?|coordinating\s+atoms?)$/i, "any"],
+];
+const KIND = String.raw`(water(?:\s+molecules?)?s?|H2O|aqua|hydroxyl(?:\s+groups?)?s?|hydroxides?|OH(?:\s+groups?)?|(?:framework|bridging|lattice|silicate|structural)\s+(?:O|oxygens?)(?:\s+atoms?)?|O(?:\s+atoms?)?|oxygens?(?:\s+atoms?)?|neighbou?rs?|ligands?|coordinating\s+atoms?)`;
+/** KIND without its capture group, for patterns that only allow a kind word. */
+const KIND_NC = `(?:${KIND.slice(1)}`;
+const kindOf = (word: string) => KINDS.find(([re]) => re.test(word.trim()))?.[1] ?? null;
+const GAIN = String.raw`(?:gains|gained|gaining|picks\s+up|picking\s+up|acquires|acquiring|captures|capturing|takes\s+on|regains|regaining|recaptures|re-?gains|adds|adding|accepts)`;
+const LOSE = String.raw`(?:loses|lost|losing|releases|releasing|sheds|shedding|gives\s+up|giving\s+up|drops|dropping|expels|ejects|lets\s+go\s+of)`;
+
+export function checkClaims(
+  rawLabel: string,
+  formed: [number, number][],
+  broken: [number, number][],
+  context?: CoordinationContext,
+): ClaimResult {
   const label = rawLabel.replace(/[–—−]/g, "-").replace(/→/g, " to ").replace(/\s+/g, " ").trim();
   const key = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
   const formedSet = new Set(formed.map(([a, b]) => key(a, b)));
@@ -92,7 +137,7 @@ export function checkClaims(rawLabel: string, formed: [number, number][], broken
   // "H7 transfers to C2".
   each(`${A}\\s+${TRANSFER_VERB}\\s+to\\s+${A}`, (m) => isFormed(m[1], m[2]));
   // Swaps: "X swaps A for B", "X exchanges bonding partner from A to B".
-  each(`${A}\\s+(?:swaps|exchanges|switches|trades)\\s+(?:its\\s+)?(?:bonding\\s+)?(?:partners?\\s+)?(?:from\\s+)?${A}\\s+(?:for|to|with)\\s+${A}`, (m) =>
+  each(`${A}\\s+(?:swaps|exchanges|switches|trades)\\s+(?:its\\s+)?(?:bonding\\s+)?(?:partners?\\s+)?(?:from\\s+)?(?:(?:a|an|its)\\s+)?(?:${KIND_NC}\\s+)?${A}\\s+(?:for|to|with)\\s+(?:(?:a|an)\\s+)?(?:${KIND_NC}\\s+)?${A}`, (m) =>
     isBroken(m[1], m[2]) && isFormed(m[1], m[3]),
   );
   // "X and Y form H2 / a bond".
@@ -111,6 +156,143 @@ export function checkClaims(rawLabel: string, formed: [number, number][], broken
     }
     consumed.push([m.index!, m.index! + m[0].length]);
   }
+
+  // --- Coordination ---------------------------------------------------------
+  // Partners an atom gained or lost in this event. A bond that flips several
+  // times appears once per flip in the lists, so it can be counted three ways:
+  // every flip (as the detector's names do), distinct partners, or the net change.
+  const partners = (atom: number, list: [number, number][]) =>
+    list.filter(([a, b]) => a === atom || b === atom).map(([a, b]) => (a === atom ? b : a));
+  const lostOf = (atom: number) => [...new Set(partners(atom, broken))];
+  const gainedOf = (atom: number) => [...new Set(partners(atom, formed))];
+  /** Net change in an atom's neighbor count: bonds formed minus bonds broken. */
+  const netChange = (atom: number) => partners(atom, formed).length - partners(atom, broken).length;
+  /** Every count a reader could fairly give for the partners in `subset` that `atom` gained or lost. */
+  const readings = (atom: number, gain: boolean, subset: number[]) => {
+    const mine = partners(atom, gain ? formed : broken).filter((p) => subset.includes(p));
+    const other = partners(atom, gain ? broken : formed);
+    const distinct = [...new Set(mine)];
+    const net = distinct.reduce((sum, p) => sum + Math.max(0, mine.filter((x) => x === p).length - other.filter((x) => x === p).length), 0);
+    return new Set([mine.length, distinct.length, net]);
+  };
+  /** Partners of a kind, or null when the kind can't be told without context. */
+  const ofKind = (list: number[], kind: string, when: "before" | "after"): number[] | null => {
+    if (kind === "any") return list;
+    if (!context) return null;
+    if (kind === "O") return list.filter((p) => context.symbol(p) === "O");
+    return list.filter((p) => context.ligand(p, when) === kind);
+  };
+  const overlaps = (start: number, end: number) => consumed.some(([s, e]) => start < e && end > s);
+  const add = (text: string, at: number, end: number, ok: boolean) => {
+    claim(Object.assign([text], { index: at }) as RegExpMatchArray, ok);
+    consumed.pop();
+    consumed.push([at, end]);
+  };
+
+  // "Ca349 goes from 7 to 8 neighbors", "Ca349 coordination drops from 7 to 5", "from 7-coordinate to 8-coordinate".
+  for (const m of label.matchAll(new RegExp(`${A}(?:'s)?((?:(?![A-Z][a-z]?\\d)[^.;:]){0,40}?)\\bfrom\\s+${NUM}(?:-\\w+)?\\s+to\\s+${NUM}\\b(?:-\\w+)?(?:\\s+(?:neighbou?rs?|ligands?|coordinat\\w*|O\\b|oxygens?|bonds?))?`, "gi"))) {
+    if (overlaps(m.index!, m.index! + m[0].length)) continue;
+    const atom = num(m[1]);
+    const [from, to] = [toNumber(m[3]), toNumber(m[4])];
+    const delta = netChange(atom);
+    const ok = to - from === delta && (!context || context.neighborsBefore(atom) === from);
+    const actual = context ? `${context.neighborsBefore(atom)} to ${context.neighborsBefore(atom) + delta}` : `a change of ${delta >= 0 ? "+" : ""}${delta}`;
+    add(`${m[1]} goes from ${from} to ${to} neighbors (evidence: ${actual})`, m.index!, m.index! + m[0].length, ok);
+  }
+  // "Ca349 becomes 8-coordinate" needs the starting count.
+  if (context) {
+    for (const m of label.matchAll(new RegExp(`${A}\\s+(?:becomes|is\\s+now|ends\\s+up)\\s+${NUM}-?\\s*(?:coordinate[d]?|fold)`, "gi"))) {
+      if (overlaps(m.index!, m.index! + m[0].length)) continue;
+      const atom = num(m[1]);
+      const after = context.neighborsBefore(atom) + netChange(atom);
+      add(`${m[1]} becomes ${toNumber(m[2])}-coordinate (evidence: ${after})`, m.index!, m.index! + m[0].length, toNumber(m[2]) === after);
+    }
+  }
+
+  // Gains and losses, with the ion as subject. Each verb's object runs to the
+  // next gain/loss verb or the end of the sentence; "loses and regains O286"
+  // gives both verbs the same object.
+  const verbRe = new RegExp(`\\b(?:(?:briefly|temporarily|transiently|momentarily)\\s+)?(${GAIN}|${LOSE})\\b`, "gi");
+  const verbsFound = [...label.matchAll(verbRe)].filter((v) => !overlaps(v.index!, v.index! + v[0].length));
+  verbsFound.forEach((v, i) => {
+    const sentenceStart = Math.max(label.lastIndexOf(".", v.index!), label.lastIndexOf(";", v.index!)) + 1;
+    const subjects = list(label.slice(sentenceStart, v.index!));
+    if (!subjects.length) return;
+    // Nearest atom before the verb that isn't the object of an earlier verb in the sentence.
+    const subject = (() => {
+      const head = label.slice(sentenceStart, v.index!);
+      const first = head.match(/[A-Z][a-z]?\d+/);
+      return first ? first[0] : subjects[0];
+    })();
+    const gain = new RegExp(`^(?:(?:briefly|temporarily|transiently|momentarily)\\s+)?${GAIN}$`, "i").test(v[0]);
+    const ion = num(subject);
+    let objectEnd = label.slice(v.index! + v[0].length).search(/[.;]/);
+    objectEnd = objectEnd < 0 ? label.length : v.index! + v[0].length + objectEnd;
+    const next = verbsFound[i + 1];
+    let segmentEnd = next && next.index! < objectEnd ? next.index! : objectEnd;
+    let segment = label.slice(v.index! + v[0].length, segmentEnd);
+    if (/^\s*(?:and|then|but|,|and\s+then)\s*$/i.test(segment) && next) {
+      const after = label.slice(next.index! + next[0].length).search(/[.;]/);
+      segmentEnd = after < 0 ? label.length : next.index! + next[0].length + after;
+      const nextNext = verbsFound[i + 2];
+      if (nextNext && nextNext.index! < segmentEnd) segmentEnd = nextNext.index!;
+      segment = label.slice(next.index! + next[0].length, segmentEnd);
+    }
+    // Stop at a clause about something else ("..., forming X-Y").
+    const cut = segment.search(/,\s*(?:forming|breaking|while|as|and\s+(?:the|a)\b)/i);
+    if (cut >= 0) segment = segment.slice(0, cut);
+    const all = gain ? gainedOf(ion) : lostOf(ion);
+    const when = gain ? "after" : "before";
+    const verbText = gain ? "gains" : "loses";
+    let found = false;
+    // Named partners: "loses O286", "gains water O39".
+    for (const m of segment.matchAll(new RegExp(`(?:(?:its|the|a|an)\\s+)?(?:${KIND}\\s+)?(?:atom\\s+)?${A}`, "gi"))) {
+      if (m[2] === subject) continue;
+      found = true;
+      const partner = num(m[2]);
+      const kind = m[1] ? kindOf(m[1]) : null;
+      const kindOk = !kind || !context || (ofKind([partner], kind, when) ?? [partner]).length === 1;
+      add(`${subject} ${verbText} ${m[2]}${kind && context ? ` (${kind})` : ""}`, v.index!, v.index! + v[0].length, all.includes(partner) && kindOk);
+    }
+    if (found) return;
+    // Counted kinds: "3 O (1 hydroxyl, 2 framework O)", "a water", "two neighbors".
+    // Counts of the same kind add up: "(1 water, 1 water)" claims 2 water.
+    const totals = new Map<string, number>();
+    for (const m of segment.matchAll(new RegExp(`\\b${NUM}\\s+(?:new\\s+|more\\s+|additional\\s+|extra\\s+)?${KIND}\\b`, "gi"))) {
+      const kind = kindOf(m[2]);
+      if (kind) totals.set(kind, (totals.get(kind) ?? 0) + toNumber(m[1]));
+    }
+    for (const [kind, n] of totals) {
+      const matching = ofKind(all, kind, when);
+      if (matching === null) continue;
+      found = true;
+      const counts = readings(ion, gain, matching);
+      add(`${subject} ${verbText} ${n} ${kind === "any" ? "neighbor" : kind} (evidence: ${[...counts].sort().join(" or ")})`, v.index!, v.index! + v[0].length, counts.has(n));
+    }
+    if (found) return;
+    // Uncounted: "gains water", "loses oxygen neighbors".
+    const bare = segment.match(new RegExp(`^\\s*(?:(?:some|its|their|new|more)\\s+)?${KIND}\\b`, "i"));
+    if (bare) {
+      const kind = kindOf(bare[1]);
+      const matching = kind ? ofKind(all, kind, when) : null;
+      if (matching !== null) add(`${subject} ${verbText} ${kind === "any" ? "neighbors" : kind} (evidence: ${matching.length})`, v.index!, v.index! + v[0].length, matching.length > 0);
+    }
+  });
+
+  // The ligand as subject: "O286 leaves Ca81", "water O39 joins Ca349".
+  const LEAVE = String.raw`(?:leaves|leaving|detaches\s+from|detaching\s+from|dissociates\s+from|departs(?:\s+from)?|unbinds\s+from|moves\s+away\s+from|drifts\s+away\s+from|is\s+released\s+(?:from|by)|exits)`;
+  const JOIN = String.raw`(?:joins|joining|rejoins|attaches\s+to|re-?attaches\s+to|coordinates\s+(?:to\s+|with\s+)?|re-?binds\s+(?:to\s+)?|returns\s+to|approaches|enters\s+the\s+(?:coordination\s+)?(?:shell|sphere)\s+of)`;
+  for (const [verb, formedClaim] of [[LEAVE, false], [JOIN, true]] as const) {
+    each(`(?:${KIND}\\s+)?${A}\\s+(?:(?:briefly|temporarily|transiently|momentarily)\\s+)?${verb}\\s+(?:the\\s+)?(?:coordination\\s+(?:shell|sphere)\\s+of\\s+)?${A}`, (m) => {
+      const [kindWord, ligand, ion] = [m[1], m[2], m[3]];
+      const pairOk = formedClaim ? isFormed(ligand, ion) : isBroken(ligand, ion);
+      const kind = kindWord ? kindOf(kindWord) : null;
+      const kindOk = !kind || !context || (ofKind([num(ligand)], kind, formedClaim ? "after" : "before") ?? [0]).length === 1;
+      return pairOk && kindOk;
+    });
+  }
+  // "Ca81-O286 bond flickers": it both breaks and forms within the event.
+  each(`${A}${SEP}${A}\\s+(?:bond\\s+|distance\\s+|contact\\s+)?(?:flickers|oscillates|fluctuates|vibrates|rattles|toggles)`, (m) => isBroken(m[1], m[2]) && isFormed(m[1], m[2]));
 
   // Remaining "A-B" pairs take the polarity of the nearest verb.
   const verbs = [...label.matchAll(/\b(break\w*|broken|cleav\w*|open\w*|dissociat\w*|los\w*|form\w*|clos\w*)/gi)].map((m) => ({

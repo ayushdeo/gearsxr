@@ -469,6 +469,40 @@ the detected bonds. That needs Ollama, so it runs on the laptop:
 The report reads the dump gzipped, so the 54 MB `.gz` can be copied in instead of rerunning
 LAMMPS (`python tools/thermal/run_tobermorite.py`, 2.4 h on 4 threads).
 
+### Claim checker for coordination (Dec 2026, for 1.5)
+
+The first `--models` run on the 4070 named 2,073 events (gemma2:9b) and 1,954 (qwen2.5:7b). Only
+10.4% and 6.0% of the names made a claim the checker could test, against the 80% the pass test
+needs. When a name was testable it was almost always right (99.5% and 100%). The checker was
+built for molecular reactions and read only bond pairs, transfers and swaps. It had no way to
+read how ions are described. It now reads:
+
+| Claim | Example | Checked against |
+|---|---|---|
+| Neighbor counts | "Ca349 goes from 7 to 8 neighbors", "coordination drops from 7 to 5", "becomes 6-coordinate" | count before the event, and the net change (bonds formed − broken) |
+| Gains and losses | "loses 3 O (1 hydroxyl, 2 framework O), gains a water", "releases water" | the ion's lost or gained partners of that kind (water, hydroxyl, framework O, any O, any neighbor) |
+| Named partners | "Ca81 loses O286", "briefly loses and regains O286", "swaps water O2 for hydroxyl O4" | that bond broke or formed, and its kind when one is named |
+| The ligand as subject | "O286 leaves Ca81", "hydroxyl O4 joins Ca1" | that bond broke or formed, and its kind |
+| Flicker | "Ca81–O286 bond flickers / oscillates" | the bond both broke and formed in the event |
+
+The ligand kinds come from the bond graphs around the event (`claimContext` in
+`src/chapterChemistry.ts`, the same ones the detector's names use). A bond that flips several
+times in one event appears once per flip, so a count of losses is accepted if it matches any of
+three readings: every flip (as the detector counts), distinct partners, or the net change.
+Counts of the same kind add up, so "(1 water, 1 water)" claims two waters. Before/after
+neighbor counts must be exact.
+
+Tests (`tests/coordclaims.test.ts`): all 128 detector names on the tobermorite tensile test are
+checkable and correct. Every coordination name with its starting count, final count or a ligand
+kind changed is caught. 25 model-style names are checked against a fixed event. The 28 molecule
+cases from real model output still give the same results.
+
+`tools/thermal/report.ts` now saves every model name in `report.json`. It also reports names
+without atom names and names the checker still can't read, with examples.
+`--reuse-names` re-scores the saved names without asking the models again. The earlier run did
+not save its names, so the next step is one more `--models` run on the laptop; after that,
+checker changes can be scored in a minute.
+
 ## Species baseline on the thermal run (Dec 2026, roadmap milestone 1.6)
 
 The same 100 ps tobermorite run, read by LAMMPS's `fix reaxff/species` and by Chapters, with a

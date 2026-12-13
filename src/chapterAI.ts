@@ -11,7 +11,7 @@
 
 import { BOND_RULE_TEXT, bondCutoff } from "./bonds";
 import { pairDistance } from "./cell";
-import { localGraph, neighborContext } from "./chapterChemistry";
+import { claimContext, localGraph, neighborContext } from "./chapterChemistry";
 import { checkClaims } from "./chapterClaims";
 import { DEFAULT_DETECT_OPTIONS } from "./chapterDetect";
 import type { Chapter } from "./chapterStore";
@@ -381,7 +381,8 @@ export async function suggestChapterLabels(
         return;
       }
       // Self-check against the evidence; contradictions are flagged, not hidden.
-      suggestion.conflicts = checkClaims(suggestion.label, chapter.formed, chapter.broken).wrong;
+      const context = claimContext(trajectory, chapter, localGraph(trajectory, chapter, DEFAULT_DETECT_OPTIONS.minPersistFrames));
+      suggestion.conflicts = checkClaims(suggestion.label, chapter.formed, chapter.broken, context).wrong;
       if (suggestion.conflicts.length) result.conflicting++;
       chapter.ai = suggestion;
       result.named++;

@@ -463,9 +463,10 @@ femtoseconds. Persistence alone hardly removes them until 200 fs, and by then it
 real events. The fix is two cutoffs (a bond breaks above one distance and forms below a smaller
 one), milestone 2.2. This run is now its test case.
 
-Still open for 1.5: the pass test is that at least 80% of the model names are checkable against
-the detected bonds. That needs Ollama, so it runs on the laptop:
-`npx tsx tools/thermal/report.ts tools/thermal/work/tobermorite-300K.dump.gz bench/thermal/tobermorite-300K --models gemma2:9b,qwen2.5:7b`.
+**1.5 passes.** The pass test is that at least 80% of the model names are checkable against
+the detected bonds. With the extended checker, gemma2:9b is 99.0% checkable and qwen2.5:7b
+95.4% (details below). The models run on the laptop, because they need Ollama:
+`npx tsx tools/thermal/report.ts <dump> bench/thermal/tobermorite-300K --models gemma2:9b,qwen2.5:7b`.
 The report reads the dump gzipped, so the 54 MB `.gz` can be copied in instead of rerunning
 LAMMPS (`python tools/thermal/run_tobermorite.py`, 2.4 h on 4 threads).
 
@@ -518,11 +519,20 @@ showed two gaps in the checker, not in the models:
   across the cutoff", "X-Y transient bond fluctuation", "X oscillates with Y". All are read
   now and checked as a bond that both broke and formed.
 
-The saved names were re-scored without the trajectory, using a simplified context (all O
-counted as framework O). On that basis, gemma2:9b is 99.0% checkable (2,055 of 2,076), 96.8%
-of those correct. qwen2.5:7b is 95.4% checkable (1,853 of 1,943), 99.2% correct. Most of the
-false claims left are real: gemma2 lists partner atoms that are not in the event. The exact
-figures come from `--reuse-names` on the trajectory the names were made on.
+Re-scored with `--reuse-names` on the laptop (commit 821b550), on the same trajectory:
+
+| Model | Named | Checkable | Correct, of checkable | False claims | Unread |
+|---|---|---|---|---|---|
+| gemma2:9b | 2,076 of 2,090 | 99.0% (2,055) | 97.0% | 61 | 21 |
+| qwen2.5:7b | 1,943 of 2,090 | 95.4% (1,853) | 99.3% | 13 | 90 |
+
+Most of the false claims left are real: gemma2 lists partner atoms that are not in the event.
+Most unread names make no testable claim ("Ca350 coordination changes") or say only part of a
+flicker ("O189 and Ca344 briefly form a bond").
+
+This run's trajectory is a separate LAMMPS run from the one in the docs above (2,090 events
+against 2,071; same script and settings). The 1.7 review set is tied to the first run's dump by
+its sha256.
 
 ## Species baseline on the thermal run (Dec 2026, roadmap milestone 1.6)
 

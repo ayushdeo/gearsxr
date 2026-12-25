@@ -1,7 +1,7 @@
-# Thermal run: tobermorite-300K.dump
+# Thermal run: .\tools\thermal\work\tobermorite-300K.dump
 
 352 atoms, 10001 frames, 100.0 ps (a frame every 10 fs).
-Detector: persistence 3 frames (30 fs), 14.0 s (251,956 atom-frames/s).
+Detector: persistence 3 frames (30 fs), 13.5 s (261,130 atom-frames/s).
 
 | Measure | Value |
 |---|---|
@@ -37,45 +37,45 @@ Examples, one per category:
 | Measure | Value |
 |---|---|
 | Events named | 2076 of 2090 |
-| Names with claims the checker can test | 38.3% (795) |
-| Checkable names with no false claim (against the detected bonds) | 74.2% |
-| Names with a false claim | 205 |
-| Names that name atoms but make no claim the checker reads | 1281 |
+| Names with claims the checker can test | 99.0% (2055) |
+| Checkable names with no false claim (against the detected bonds) | 97.0% |
+| Names with a false claim | 61 |
+| Names that name atoms but make no claim the checker reads | 21 |
 | Names without atom names | 0 |
 | Called possible artifacts | 111 |
-| Time | 104.0 min |
+| Time | names reused from the previous run |
 
 Names the checker can't test yet (first 8):
 
-- "The bond between O298 and Ca351 repeatedly breaks and forms."
-- "The bond between O303 and Ca350 repeatedly breaks and forms."
-- "O198 and Ca258 bond repeatedly within the cutoff distance."
-- "O207 and Ca348 bond repeatedly within the cutoff distance."
-- "Ca83 and O189 bond repeatedly within the cutoff distance."
-- "O13 and Ca168 bond repeatedly within the cutoff distance."
-- "The bond between Ca256 and O277 forms and breaks within this frame range."
-- "The bond between O39 and Ca86 forms and breaks within this frame range."
+- "O189 and Ca344 briefly form a bond."
+- "Ca84 and O119 briefly form a bond."
+- "Ca172 loses three bonds with framework oxygens and gains two new bonds with framework oxygens in frames 649-706."
+- "Ca256 loses three bonds with framework oxygens and gains two in frames 1231-1277"
+- "O31 and Ca172 briefly form a bond."
+- "O198 and Ca258 briefly form a bond."
+- "Ca344 rearranges its bonds with O189, gaining and losing bonds."
+- "O110 forms a brief bond with Ca170, then breaks it."
 
 ## Names from qwen2.5:7b
 
 | Measure | Value |
 |---|---|
 | Events named | 1943 of 2090 |
-| Names with claims the checker can test | 81.5% (1584) |
-| Checkable names with no false claim (against the detected bonds) | 99.4% |
-| Names with a false claim | 10 |
-| Names that name atoms but make no claim the checker reads | 359 |
+| Names with claims the checker can test | 95.4% (1853) |
+| Checkable names with no false claim (against the detected bonds) | 99.3% |
+| Names with a false claim | 13 |
+| Names that name atoms but make no claim the checker reads | 90 |
 | Names without atom names | 0 |
 | Called possible artifacts | 0 |
-| Time | 49.7 min |
+| Time | names reused from the previous run |
 
 Names the checker can't test yet (first 8):
 
-- "O13 with Ca168 bond fluctuates"
-- "O110 with Ca170 bond fluctuates"
-- "Ca80 with O101 bond fluctuates"
 - "Ca350 coordination changes"
 - "Ca173 coordination changes"
 - "Ca348 coordination changes"
 - "Ca263 coordination changes"
 - "Ca172 coordination changes"
+- "Ca258 coordination changes"
+- "Calcium 256 bonds with O277 transiently"
+- "Calcium 171 bonds with O277 transiently"

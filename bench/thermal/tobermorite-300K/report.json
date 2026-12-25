@@ -3,7 +3,7 @@
  "frames": 10001,
  "ps": 100,
  "fsPerFrame": 10,
- "seconds": 13.9720954,
+ "seconds": 13.481226299999998,
  "categories": {
   "transient": 1518,
   "coordination-change": 572
@@ -40,25 +40,25 @@
  "models": {
   "gemma2:9b": {
    "named": 2076,
-   "checkable": 795,
-   "correct": 590,
-   "flagged": 205,
+   "checkable": 2055,
+   "correct": 1994,
+   "flagged": 61,
    "artifacts": 111,
    "vague": 0,
-   "unchecked": 1281,
-   "seconds": 6241.282657600001,
-   "reused": false
+   "unchecked": 21,
+   "seconds": null,
+   "reused": true
   },
   "qwen2.5:7b": {
    "named": 1943,
-   "checkable": 1584,
-   "correct": 1574,
-   "flagged": 10,
+   "checkable": 1853,
+   "correct": 1840,
+   "flagged": 13,
    "artifacts": 0,
    "vague": 0,
-   "unchecked": 359,
-   "seconds": 2979.4847459000002,
-   "reused": false
+   "unchecked": 90,
+   "seconds": null,
+   "reused": true
   }
  },
  "events": [

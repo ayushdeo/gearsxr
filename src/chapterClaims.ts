@@ -19,7 +19,8 @@
 //               X gains|loses|picks up|releases (N) water|hydroxyl|framework O|O|neighbor(s),
 //               "loses 3 O (1 hydroxyl, 2 framework O)" (each count checked),
 //               X loses (and regains) O286, O286 leaves|detaches from|joins Ca81,
-//               X-Y bond flickers|oscillates (breaks and re-forms in the event)
+//   flickers    X-Y bond flickers, X and Y briefly bond and separate, the bond between
+//               X and Y forms and breaks, X oscillates with Y (breaks and re-forms in the event)
 // Labels without any atom name are "vague"; labels with names but no
 // recognizable claim are "unchecked". Neither counts as correct.
 
@@ -136,6 +137,15 @@ export function checkClaims(
   );
   // "H7 transfers to C2".
   each(`${A}\\s+${TRANSFER_VERB}\\s+to\\s+${A}`, (m) => isFormed(m[1], m[2]));
+  // Flickers: the bond both breaks and forms within the event. "Ca81-O286 bond flickers",
+  // "O298 and Ca351 briefly bond and then separate", "the bond between X and Y forms and
+  // breaks repeatedly", "X and Y vibrate across the cutoff", "X-Y transient bond", "X oscillates with Y".
+  const FLICKER = `(?:flicker\\w*|oscillat\\w*|fluctuat\\w*|vibrat\\w*|rattl\\w*|toggl\\w*|transient\\w*|bonds?\\s+(?:and\\s+(?:then\\s+)?)?(?:separat\\w*|break\\w*|repeatedly|again)|(?:form|forms|forming)\\s+and\\s+(?:then\\s+)?(?:break\\w*|separat\\w*)|break\\w*\\s+and\\s+(?:then\\s+)?(?:re-?)?forms?\\w*|re-?forms?\\b|bonds?\\s+and\\s+unbond\\w*|(?:bonds?|forms?\\s+a\\s+bond),?\\s+(?:briefly,?\\s+)?then\\s+(?:it\\s+)?break\\w*|bonds?\\s+briefly,?\\s+then\\s+break\\w*)`;
+  const PAIR_WORDS = `(?:the\\s+(?:${KIND_NC}\\s+)?bond\\s+between\\s+)?${A}(?:\\s+(?:and|with)\\s+|\\s+bond\\s+with\\s+|${SEP})${A}`;
+  const flickerOk = (m: RegExpMatchArray) => isBroken(m[1], m[2]) && isFormed(m[1], m[2]);
+  each(`${A}\\s+(?:oscillates|fluctuates|vibrates|flickers|rattles)\\s+(?:with|against|near|around)\\s+${A}`, flickerOk);
+  each(`${PAIR_WORDS}(?:(?![A-Z][a-z]?\\d)[^.;]){0,30}?\\b${FLICKER}`, flickerOk);
+  each(`transient\\s+bond\\s+(?:formation\\s+and\\s+breakage|breakage\\s+and\\s+(?:re-?)?formation)\\s+(?:between|of)\\s+${A}\\s+and\\s+${A}`, flickerOk);
   // Swaps: "X swaps A for B", "X exchanges bonding partner from A to B".
   each(`${A}\\s+(?:swaps|exchanges|switches|trades)\\s+(?:its\\s+)?(?:bonding\\s+)?(?:partners?\\s+)?(?:from\\s+)?(?:(?:a|an|its)\\s+)?(?:${KIND_NC}\\s+)?${A}\\s+(?:for|to|with)\\s+(?:(?:a|an)\\s+)?(?:${KIND_NC}\\s+)?${A}`, (m) =>
     isBroken(m[1], m[2]) && isFormed(m[1], m[3]),
@@ -190,14 +200,25 @@ export function checkClaims(
   };
 
   // "Ca349 goes from 7 to 8 neighbors", "Ca349 coordination drops from 7 to 5", "from 7-coordinate to 8-coordinate".
-  for (const m of label.matchAll(new RegExp(`${A}(?:'s)?((?:(?![A-Z][a-z]?\\d)[^.;:]){0,40}?)\\bfrom\\s+${NUM}(?:-\\w+)?\\s+to\\s+${NUM}\\b(?:-\\w+)?(?:\\s+(?:neighbou?rs?|ligands?|coordinat\\w*|O\\b|oxygens?|bonds?))?`, "gi"))) {
+  for (const m of label.matchAll(new RegExp(`${A}(?:'s)?((?:(?![A-Z][a-z]?\\d)[^.;]){0,40}?)\\bfrom\\s+${NUM}(?:-\\w+)?\\s+to\\s+${NUM}\\b(?:-\\w+)?(?:\\s+(?:neighbou?rs?|ligands?|coordinat\\w*|O\\b|oxygens?|bonds?))?`, "gi"))) {
     if (overlaps(m.index!, m.index! + m[0].length)) continue;
-    const atom = num(m[1]);
+    // "Ca349 gains O39, going from 7 to 8 neighbors": after a comma or colon
+    // the count belongs to the sentence's subject, not the atom just before it.
+    // So does "Ca259 gains an O13 neighbor, going ..." and "loses 1 framework O (O277), reducing ...":
+    // an atom that is the object of a gain or loss doesn't own the count.
+    let name = m[1];
+    const sentenceStart = Math.max(label.lastIndexOf(".", m.index!), label.lastIndexOf(";", m.index!)) + 1;
+    const head = label.slice(sentenceStart, m.index!);
+    const isObject = new RegExp(`\\b(?:${GAIN}|${LOSE})\\b`, "i").test(head) && !/^(?:'s)?\s*(?:goes|went|coordination)\b/i.test(m[2]);
+    if (/^\s*[,:]/.test(m[2]) || isObject) name = head.match(/[A-Z][a-z]?\d+/)?.[0] ?? name;
+    const atom = num(name);
     const [from, to] = [toNumber(m[3]), toNumber(m[4])];
     const delta = netChange(atom);
     const ok = to - from === delta && (!context || context.neighborsBefore(atom) === from);
     const actual = context ? `${context.neighborsBefore(atom)} to ${context.neighborsBefore(atom) + delta}` : `a change of ${delta >= 0 ? "+" : ""}${delta}`;
-    add(`${m[1]} goes from ${from} to ${to} neighbors (evidence: ${actual})`, m.index!, m.index! + m[0].length, ok);
+    // Only "from N to M" is used up, so verbs in the filler ("loses 3 O, gains 2 O, going ...") are still read.
+    const fromAt = m.index! + m[0].indexOf(m[2], m[1].length) + m[2].length;
+    add(`${name} goes from ${from} to ${to} neighbors (evidence: ${actual})`, fromAt, m.index! + m[0].length, ok);
   }
   // "Ca349 becomes 8-coordinate" needs the starting count.
   if (context) {
@@ -218,9 +239,11 @@ export function checkClaims(
     const sentenceStart = Math.max(label.lastIndexOf(".", v.index!), label.lastIndexOf(";", v.index!)) + 1;
     const subjects = list(label.slice(sentenceStart, v.index!));
     if (!subjects.length) return;
-    // Nearest atom before the verb that isn't the object of an earlier verb in the sentence.
+    // The atom right before the verb ("..., O189 gains Ca83"), else the sentence's first atom.
     const subject = (() => {
       const head = label.slice(sentenceStart, v.index!);
+      const near = head.match(/([A-Z][a-z]?\d+)\s*$/);
+      if (near) return near[1];
       const first = head.match(/[A-Z][a-z]?\d+/);
       return first ? first[0] : subjects[0];
     })();
@@ -239,7 +262,10 @@ export function checkClaims(
       segment = label.slice(next.index! + next[0].length, segmentEnd);
     }
     // Stop at a clause about something else ("..., forming X-Y").
-    const cut = segment.search(/,\s*(?:forming|breaking|while|as|and\s+(?:the|a)\b)/i);
+    // "gains O101, Ca347 loses O101": the atom before the next verb is that verb's subject.
+    if (next && segmentEnd === next.index!) segment = segment.replace(/[A-Z][a-z]?\d+\s*$/, "");
+    // The neighbor count is its own claim: "..., going from 7 to 8 neighbors", ": goes from 8 to 7".
+    const cut = segment.search(new RegExp(`,\\s*(?:forming|breaking|while|as|and\\s+(?:the|a)\\b)|[,:]?\\s*\\b(?:going|goes|changing|changes|moving|for\\s+a\\s+total)\\b|\\bfrom\\s+${NUM}\\s+to\\b`, "i"));
     if (cut >= 0) segment = segment.slice(0, cut);
     const all = gain ? gainedOf(ion) : lostOf(ion);
     const when = gain ? "after" : "before";
@@ -291,8 +317,6 @@ export function checkClaims(
       return pairOk && kindOk;
     });
   }
-  // "Ca81-O286 bond flickers": it both breaks and forms within the event.
-  each(`${A}${SEP}${A}\\s+(?:bond\\s+|distance\\s+|contact\\s+)?(?:flickers|oscillates|fluctuates|vibrates|rattles|toggles)`, (m) => isBroken(m[1], m[2]) && isFormed(m[1], m[2]));
 
   // Remaining "A-B" pairs take the polarity of the nearest verb.
   const verbs = [...label.matchAll(/\b(break\w*|broken|cleav\w*|open\w*|dissociat\w*|los\w*|form\w*|clos\w*)/gi)].map((m) => ({

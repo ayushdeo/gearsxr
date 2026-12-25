@@ -503,6 +503,27 @@ without atom names and names the checker still can't read, with examples.
 not save its names, so the next step is one more `--models` run on the laptop; after that,
 checker changes can be scored in a minute.
 
+**Second models run (commit 40cc5f6).** This run saved the names. gemma2:9b: 38.3% checkable,
+74.2% of those correct. qwen2.5:7b: 81.5% checkable, 99.4% correct. Reading the saved names
+showed two gaps in the checker, not in the models:
+
+- A count after a partner was given to the partner. In "Ca349 gains O39, going from 7 to 8
+  neighbors", O39 was read as going from 7 to 8. This was most of gemma2's 205 false claims.
+  A count after a comma or colon, or after the object of a gain or loss, now belongs to the
+  sentence's first atom. The neighbor count is no longer read as a kind count either ("gains
+  1 framework O: goes from 7 to 8 neighbors" was read as "gains 8 neighbors"). In "Ca1 loses
+  O2, O4 gains Ca1", the atom right before a verb is that verb's subject.
+- Most unread names were flicker wordings: "O298 and Ca351 briefly bond and then separate",
+  "repeatedly form and break a bond", "the bond between X and Y forms and breaks", "vibrate
+  across the cutoff", "X-Y transient bond fluctuation", "X oscillates with Y". All are read
+  now and checked as a bond that both broke and formed.
+
+The saved names were re-scored without the trajectory, using a simplified context (all O
+counted as framework O). On that basis, gemma2:9b is 99.0% checkable (2,055 of 2,076), 96.8%
+of those correct. qwen2.5:7b is 95.4% checkable (1,853 of 1,943), 99.2% correct. Most of the
+false claims left are real: gemma2 lists partner atoms that are not in the event. The exact
+figures come from `--reuse-names` on the trajectory the names were made on.
+
 ## Species baseline on the thermal run (Dec 2026, roadmap milestone 1.6)
 
 The same 100 ps tobermorite run, read by LAMMPS's `fix reaxff/species` and by Chapters, with a

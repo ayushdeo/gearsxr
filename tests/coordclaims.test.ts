@@ -73,7 +73,31 @@ const cases: Array<[string, string]> = [
   ["Ca1-O5 bond flickers", "1/1"],
   ["Ca1-O2 bond flickers", "0/1"],
   ["Ca1-O5 bond breaks and re-forms", "1/1"],
+  // Flicker wordings from gemma2:9b and qwen2.5:7b on the thermal run.
+  ["O5 and Ca1 briefly bond and then separate.", "1/1"],
+  ["Ca1 and O5 repeatedly form and break a bond within this range.", "1/1"],
+  ["The bond between O5 and Ca1 forms and breaks repeatedly.", "1/1"],
+  ["The bond between O5 and Ca1 breaks and forms again.", "1/1"],
+  ["O5 and Ca1 vibrate across the cutoff distance, forming and breaking their bond repeatedly.", "1/1"],
+  ["Ca1 and O5 bond repeatedly within cutoff distance", "1/1"],
+  ["Ca1 and O5 bond briefly, then break again", "1/1"],
+  ["Transient bond formation and breakage between Ca1 and O5.", "1/1"],
+  ["Ca1–O5 transient bond fluctuation", "1/1"],
+  ["Ca1 oscillates with O5", "1/1"],
+  ["Ca1 with O5 bond fluctuates", "1/1"],
+  ["O2 and Ca1 briefly bond and then separate.", "0/1"],
+  ["Ca1 and O4 repeatedly form and break a bond", "0/1"],
   ["Ca1 swaps water O2 for hydroxyl O4", "1/1"],
+  // The neighbor count belongs to the subject, not the partner just before it (gemma2:9b style).
+  ["Ca1 loses water O2, going from 7 to 6 neighbors", "2/2"],
+  ["Ca1 loses an O2 neighbor, going from 7 to 6 neighbors", "2/2"],
+  ["Ca1 loses 1 water (O2), reducing its coordination from 7 to 6", "2/2"],
+  ["Ca1 loses water O2, going from 8 to 7 neighbors", "1/2"],
+  ["Ca1 loses 3 O, gains 2 O: goes from 7 to 6 neighbors", "3/3"],
+  ["Ca1 loses 3 O, gains 2 O, going from 7 to 5 neighbors", "2/3"],
+  // An atom right before a verb is that verb's subject (qwen2.5:7b style).
+  ["Ca1 loses O2, O4 gains Ca1", "2/2"],
+  ["Ca1 loses O2, O3 gains Ca1", "1/2"],
 ];
 
 for (const [label, want] of cases) {

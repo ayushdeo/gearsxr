@@ -418,6 +418,11 @@ What this does and doesn't show:
 - **The model's "possible artifact" flag is not scored yet.** It needs Ollama, so run on the
   laptop: `npm run decoys -- bench/ --models gemma2:9b,qwen2.5:7b`. The report then gives the
   flag's recall on the sustained decoys and its precision against real reaction events.
+  The models see 395 events in 200 requests each, about 1–1.5 h for both on the 4070. Before
+  it starts, the run checks that Ollama answers and that both models are pulled. Names are
+  saved to `bench/decoys/names.json` after each reaction, so a stopped run resumes when started
+  again. Reactions a model fails on are not saved, so they are asked again. Starting it again
+  after it finishes re-scores the saved names in seconds. `--fresh` starts over.
 
 ## Thermal tobermorite run (Dec 2026, roadmap milestone 1.5)
 

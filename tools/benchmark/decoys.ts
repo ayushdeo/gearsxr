@@ -6,6 +6,11 @@
 //   npm run decoys -- bench/ --models gemma2:9b,qwen2.5:7b  # plus the model's artifact flag
 //   npm run decoys -- bench/ --check                        # CI: thresholds only, no reports
 //
+// With --models, every name is saved to bench/decoys/names.json after each
+// reaction. A run that stops (Ctrl+C, a crash, the laptop sleeping) picks up
+// where it left off when started again, and a finished run re-scores in
+// seconds from the saved names. --fresh asks the models again from the start.
+//
 // Each reaction's 40 frames get 40 more frames of the product held still,
 // so the decoys sit well after the reaction. Decoys use bonds and atoms the
 // reaction does not touch:
@@ -21,12 +26,12 @@
 // Pass test: at least 95% of decoys (the first four) produce no event, and at
 // least 95% of the real bond changes are still found.
 
-import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { bondCutoff, computeBonds } from "../../src/bonds";
 import { makeCell } from "../../src/cell";
 import { suggestChapterLabels } from "../../src/chapterAI";
-import { DEFAULT_DETECT_OPTIONS, detectBondEvents, type DetectedEvent } from "../../src/chapterDetect";
+import { DEFAULT_DETECT_OPTIONS, DETECTOR_VERSION, detectBondEvents, type DetectedEvent } from "../../src/chapterDetect";
 import { toChapters } from "../../src/chapterStore";
 import { parseExtendedXYZ, type Trajectory } from "../../src/xyzParser";
 
@@ -179,17 +184,18 @@ interface Result {
 }
 
 function parseArgs(argv: string[]) {
-  const args = { dir: "", models: [] as string[], endpoint: "http://localhost:11434", limit: Infinity, check: false };
+  const args = { dir: "", models: [] as string[], endpoint: "http://localhost:11434", limit: Infinity, check: false, fresh: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--models") args.models = argv[++i].split(",").map((m) => m.trim()).filter(Boolean);
     else if (a === "--endpoint") args.endpoint = argv[++i];
     else if (a === "--limit") args.limit = Number(argv[++i]);
     else if (a === "--check") args.check = true;
+    else if (a === "--fresh") args.fresh = true;
     else if (!a.startsWith("--")) args.dir = a;
   }
   if (!args.dir) {
-    console.error("Usage: npm run decoys -- <benchmark dir> [--models a,b] [--endpoint URL] [--limit N] [--check]");
+    console.error("Usage: npm run decoys -- <benchmark dir> [--models a,b] [--endpoint URL] [--limit N] [--fresh] [--check]");
     process.exit(1);
   }
   return args;
@@ -197,10 +203,50 @@ function parseArgs(argv: string[]) {
 
 const pct = (n: number, d: number) => (d ? `${((n / d) * 100).toFixed(1)}%` : "n/a");
 
+interface SavedName {
+  label: string;
+  artifact: boolean;
+  confidence: number;
+}
+/** model -> reaction id -> chapter id -> name. A reaction is saved only once it was named. */
+interface NamesFile {
+  detectorVersion: number;
+  models: Record<string, Record<string, Record<string, SavedName>>>;
+}
+
+/** Stop before a long run if Ollama is not there or a model is not pulled. */
+async function checkOllama(endpoint: string, models: string[]) {
+  let tags: { models?: { name: string }[] };
+  try {
+    const response = await fetch(`${endpoint}/api/tags`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    tags = await response.json();
+  } catch (err) {
+    throw new Error(`Ollama is not answering at ${endpoint} (${(err as Error).message}). Start it with "ollama serve".`);
+  }
+  const have = new Set((tags.models ?? []).flatMap((m) => [m.name, m.name.replace(/:latest$/, "")]));
+  const missing = models.filter((m) => !have.has(m));
+  if (missing.length) throw new Error(`Not pulled in Ollama: ${missing.join(", ")}. Run "ollama pull ${missing[0]}".`);
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const answers: Answer[] = JSON.parse(readFileSync(join(args.dir, "answers.json"), "utf8")).reactions.slice(0, args.limit);
   const results: Result[] = [];
+
+  const namesPath = join(args.dir, "decoys", "names.json");
+  let saved: NamesFile = { detectorVersion: DETECTOR_VERSION, models: {} };
+  if (args.models.length && !args.check) {
+    await checkOllama(args.endpoint, args.models);
+    if (!args.fresh && existsSync(namesPath)) {
+      const previous: NamesFile = JSON.parse(readFileSync(namesPath, "utf8"));
+      if (previous.detectorVersion === DETECTOR_VERSION) saved = previous;
+      else console.log(`names.json is from detector version ${previous.detectorVersion}; asking the models again.`);
+    }
+    mkdirSync(join(args.dir, "decoys"), { recursive: true });
+  }
+  const stats = Object.fromEntries(args.models.map((m) => [m, { asked: 0, reused: 0, failed: 0, seconds: 0 }]));
+  const started = Date.now();
 
   for (const [index, answer] of answers.entries()) {
     const t = await parseExtendedXYZ(new Blob([readFileSync(join(args.dir, answer.file))]));
@@ -259,7 +305,32 @@ async function main() {
     const decoyIndex = sustained?.length ? events.indexOf(sustained[0]) : -1;
     for (const model of args.models) {
       const chapters = toChapters(events); // chapters[i] is events[i]
-      await suggestChapterLabels({ endpoint: args.endpoint, model }, wrapped, chapters, () => {}, new AbortController().signal).catch(() => null);
+      const mine = (saved.models[model] ??= {});
+      const stat = stats[model];
+      if (mine[answer.id]) {
+        stat.reused++;
+        for (const c of chapters) {
+          const n = mine[answer.id][c.id];
+          if (n) c.ai = { ...n, rationale: "", model, at: "" };
+        }
+      } else if (chapters.length) {
+        const t0 = Date.now();
+        const run = await suggestChapterLabels({ endpoint: args.endpoint, model }, wrapped, chapters, () => {}, new AbortController().signal).catch(
+          (err: Error) => ({ named: 0, failedBatches: 1, lastError: err }),
+        );
+        stat.seconds += (Date.now() - t0) / 1000;
+        stat.asked++;
+        if (run.failedBatches > 0) {
+          // Not saved, so the next run asks again.
+          stat.failed++;
+          console.log(`\n${model} on ${answer.id}: ${run.lastError?.message ?? "no answer"}`);
+        } else {
+          mine[answer.id] = Object.fromEntries(
+            chapters.filter((c) => c.ai).map((c) => [c.id, { label: c.ai!.label, artifact: c.ai!.artifact, confidence: c.ai!.confidence }]),
+          );
+          writeFileSync(namesPath, JSON.stringify(saved));
+        }
+      }
       const real = chapters.filter(
         (c, i) => i !== decoyIndex && c.ai && [...c.formed, ...c.broken].some(([a, b]) => truth.has(pairKey(a, b))),
       );
@@ -268,7 +339,11 @@ async function main() {
         real: real.map((c) => c.ai!.artifact),
       };
     }
-    if (!args.check) process.stdout.write(`\rdecoys ${index + 1}/${answers.length} reactions`);
+    if (!args.check) {
+      const elapsed = (Date.now() - started) / 60000;
+      const eta = args.models.length ? `, ${elapsed.toFixed(0)} min so far, about ${((elapsed / (index + 1)) * (answers.length - index - 1)).toFixed(0)} min left` : "";
+      process.stdout.write(`\rdecoys ${index + 1}/${answers.length} reactions${eta}   `);
+    }
   }
   if (!args.check) process.stdout.write("\n");
 
@@ -350,6 +425,9 @@ async function main() {
       `| Recall: sustained decoys flagged as possible artifacts | ${pct(flagged, decoysSeen)} (${flagged} of ${decoysSeen}) |`,
       `| Precision: flagged events that were decoys | ${pct(flagged, flagged + falseFlags)} (${flagged} of ${flagged + falseFlags}) |`,
       `| Real reaction events flagged | ${pct(falseFlags, realFlags.length)} (${falseFlags} of ${realFlags.length}) |`,
+      `| Reactions named | ${stats[model].asked + stats[model].reused - stats[model].failed} of ${results.length} (${stats[model].reused} from names.json) |`,
+      ...(stats[model].failed ? [`| Reactions the model failed on (asked again next run) | ${stats[model].failed} |`] : []),
+      `| Time asking the model | ${(stats[model].seconds / 60).toFixed(1)} min |`,
     );
   }
   lines.push(``);
@@ -360,4 +438,7 @@ async function main() {
   console.log(lines.join("\n"));
 }
 
-void main();
+main().catch((err: Error) => {
+  console.error(err.message);
+  process.exit(1);
+});

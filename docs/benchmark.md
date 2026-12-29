@@ -415,14 +415,28 @@ What this does and doesn't show:
 - The 1–2 frame flickers are rejected by construction (persistence 3 frames). The controls show
   the filters are what does it. The harder noise is flicker that lasts longer, as in the
   methane run; persistence in femtoseconds and two cutoffs are milestone 2.2.
-- **The model's "possible artifact" flag is not scored yet.** It needs Ollama, so run on the
-  laptop: `npm run decoys -- bench/ --models gemma2:9b,qwen2.5:7b`. The report then gives the
-  flag's recall on the sustained decoys and its precision against real reaction events.
-  The models see 395 events in 200 requests each, about 1–1.5 h for both on the 4070. Before
-  it starts, the run checks that Ollama answers and that both models are pulled. Names are
-  saved to `bench/decoys/names.json` after each reaction, so a stopped run resumes when started
-  again. Reactions a model fails on are not saved, so they are asked again. Starting it again
-  after it finishes re-scores the saved names in seconds. `--fresh` starts over.
+- **The model's "possible artifact" flag (1.4 passes; commit c76a0c4, run on the 4070).** The
+  flag is scored on the sustained decoy, a bond held at 1.1x its cutoff for 5 frames. It passes
+  the persistence filter, so the detector reports it as a "transient" event, and only the model
+  can say it is not chemistry. Real reaction events should not be flagged.
+
+  | Model | Decoys flagged (recall) | Flags that were decoys (precision) | Real events flagged | Real events where a bond breaks and re-forms, flagged | Time |
+  |---|---|---|---|---|---|
+  | gemma2:9b | 99.0% (189 of 191) | 100% (189 of 189) | 0 of 203 | 0 of 24 | 44.3 min |
+  | qwen2.5:7b | 1.7% (3 of 180) | 100% (3 of 3) | 0 of 185 | 0 of 21 | 32.4 min |
+
+  The last column is the harder control. Those real events have the same bond in both lists, like
+  the decoy, so a model that flagged every "breaks and re-forms" event would fail it. gemma2
+  flagged none of them, so it is telling the decoys apart, not just flagging every transient
+  event. qwen2.5 describes the decoys correctly ("C5–H9 bond fluctuates near cutoff") but almost
+  never sets the flag. Use gemma2:9b when the artifact flag matters. qwen2.5 named 180 of the 191
+  decoys; its other 11 names were dropped by the grounding check.
+
+  The run saved its names in `bench/decoys/names.json`, so the report can be rebuilt without
+  Ollama: `npm run decoys -- bench/ --models gemma2:9b,qwen2.5:7b`. Before it starts, the run
+  checks that Ollama answers and that the models are pulled, but only if some reactions still need
+  names. A stopped run resumes where it left off. Reactions a model fails on are not saved, so they
+  are asked again. `--fresh` starts over.
 
 ## Thermal tobermorite run (Dec 2026, roadmap milestone 1.5)
 

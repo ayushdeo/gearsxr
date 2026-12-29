@@ -180,7 +180,8 @@ interface Result {
   exact: boolean;
   sustainedFound: boolean | null;
   sustainedTransient: boolean | null;
-  artifact: Record<string, { decoy: boolean | null; real: boolean[] }>;
+  /** `flip`: real events in which a bond breaks and re-forms (or forms and breaks), the harder control. */
+  artifact: Record<string, { decoy: boolean | null; real: boolean[]; flip: boolean[] }>;
 }
 
 function parseArgs(argv: string[]) {
@@ -237,12 +238,14 @@ async function main() {
   const namesPath = join(args.dir, "decoys", "names.json");
   let saved: NamesFile = { detectorVersion: DETECTOR_VERSION, models: {} };
   if (args.models.length && !args.check) {
-    await checkOllama(args.endpoint, args.models);
     if (!args.fresh && existsSync(namesPath)) {
       const previous: NamesFile = JSON.parse(readFileSync(namesPath, "utf8"));
       if (previous.detectorVersion === DETECTOR_VERSION) saved = previous;
       else console.log(`names.json is from detector version ${previous.detectorVersion}; asking the models again.`);
     }
+    // Ollama is needed only for models with reactions still to name.
+    const toAsk = args.models.filter((m) => answers.some((a) => !saved.models[m]?.[a.id]));
+    if (toAsk.length) await checkOllama(args.endpoint, toAsk);
     mkdirSync(join(args.dir, "decoys"), { recursive: true });
   }
   const stats = Object.fromEntries(args.models.map((m) => [m, { asked: 0, reused: 0, failed: 0, seconds: 0 }]));
@@ -337,6 +340,9 @@ async function main() {
       results[results.length - 1].artifact[model] = {
         decoy: decoyIndex >= 0 ? (chapters[decoyIndex].ai?.artifact ?? null) : null,
         real: real.map((c) => c.ai!.artifact),
+        flip: real
+          .filter((c) => c.formed.some(([a, b]) => c.broken.some(([x, y]) => pairKey(a, b) === pairKey(x, y))))
+          .map((c) => c.ai!.artifact),
       };
     }
     if (!args.check) {
@@ -416,6 +422,7 @@ async function main() {
     const decoysSeen = results.filter((r) => r.artifact[model]?.decoy !== null && r.artifact[model]?.decoy !== undefined).length;
     const realFlags = results.flatMap((r) => r.artifact[model]?.real ?? []);
     const falseFlags = realFlags.filter(Boolean).length;
+    const flipFlags = results.flatMap((r) => r.artifact[model]?.flip ?? []);
     lines.push(
       ``,
       `## Artifact flag: ${model}`,
@@ -425,9 +432,10 @@ async function main() {
       `| Recall: sustained decoys flagged as possible artifacts | ${pct(flagged, decoysSeen)} (${flagged} of ${decoysSeen}) |`,
       `| Precision: flagged events that were decoys | ${pct(flagged, flagged + falseFlags)} (${flagged} of ${flagged + falseFlags}) |`,
       `| Real reaction events flagged | ${pct(falseFlags, realFlags.length)} (${falseFlags} of ${realFlags.length}) |`,
+      `| ... of them, a bond breaks and re-forms (looks like the decoy) | ${pct(flipFlags.filter(Boolean).length, flipFlags.length)} (${flipFlags.filter(Boolean).length} of ${flipFlags.length}) |`,
       `| Reactions named | ${stats[model].asked + stats[model].reused - stats[model].failed} of ${results.length} (${stats[model].reused} from names.json) |`,
       ...(stats[model].failed ? [`| Reactions the model failed on (asked again next run) | ${stats[model].failed} |`] : []),
-      `| Time asking the model | ${(stats[model].seconds / 60).toFixed(1)} min |`,
+      `| Time asking the model | ${stats[model].asked ? `${(stats[model].seconds / 60).toFixed(1)} min` : "none: every name came from names.json"} |`,
     );
   }
   lines.push(``);

@@ -39,11 +39,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -82,11 +84,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -127,11 +135,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -172,13 +186,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -217,13 +233,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -262,13 +280,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -307,11 +327,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -350,13 +372,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -395,13 +419,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -440,13 +466,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -485,11 +513,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -530,13 +564,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -575,13 +611,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -620,13 +658,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -665,11 +705,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -708,13 +750,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -753,13 +797,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -798,13 +844,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -843,13 +891,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -882,13 +932,15 @@
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -927,13 +979,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -972,13 +1026,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1017,13 +1073,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1062,13 +1120,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1107,13 +1167,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1152,11 +1214,15 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -1189,11 +1255,13 @@
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -1232,13 +1300,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1277,13 +1347,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1322,13 +1394,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1367,13 +1441,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1412,11 +1488,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -1457,13 +1539,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1496,13 +1580,15 @@
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1541,13 +1627,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1586,13 +1674,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1631,13 +1721,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1676,11 +1768,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -1719,13 +1813,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1764,13 +1860,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1809,11 +1907,15 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -1852,13 +1954,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1897,13 +2001,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1942,13 +2048,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -1987,13 +2095,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2032,11 +2142,15 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -2075,13 +2189,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2120,11 +2236,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -2165,13 +2287,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2210,13 +2334,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2255,13 +2381,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2300,13 +2428,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2345,11 +2475,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -2388,13 +2520,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2427,11 +2561,17 @@
      "decoy": null,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": null,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -2466,13 +2606,15 @@
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2511,13 +2653,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2556,13 +2700,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2601,11 +2747,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -2646,13 +2798,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2691,13 +2845,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2736,13 +2892,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2781,13 +2939,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2826,13 +2986,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2871,13 +3033,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2916,13 +3080,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -2961,13 +3127,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3006,13 +3174,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3051,13 +3221,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3096,13 +3268,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3142,14 +3316,16 @@
      "real": [
       false,
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false,
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3188,13 +3364,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3233,11 +3411,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -3272,13 +3456,15 @@
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3317,13 +3503,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3362,13 +3550,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3407,13 +3597,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3452,13 +3644,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3497,13 +3691,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3542,11 +3738,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -3587,11 +3789,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -3632,13 +3840,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3677,13 +3887,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3722,13 +3934,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3767,11 +3981,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -3812,11 +4032,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -3857,13 +4083,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3902,13 +4130,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3947,13 +4177,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -3992,13 +4224,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4037,13 +4271,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4082,11 +4318,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -4127,11 +4369,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -4172,11 +4420,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -4217,13 +4471,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4263,14 +4519,16 @@
      "real": [
       false,
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false,
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4309,11 +4567,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -4352,13 +4612,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4397,13 +4659,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4442,13 +4706,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4487,13 +4753,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4532,13 +4800,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4577,13 +4847,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4622,13 +4894,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4667,11 +4941,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -4712,13 +4992,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4757,11 +5039,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -4800,13 +5084,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4845,13 +5131,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4890,11 +5178,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -4933,13 +5223,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -4972,13 +5264,15 @@
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5017,13 +5311,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5062,13 +5358,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5107,13 +5405,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5152,13 +5452,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5197,13 +5499,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5242,13 +5546,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5287,13 +5593,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5332,13 +5640,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5377,13 +5687,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5422,13 +5734,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5467,13 +5781,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5512,11 +5828,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -5555,11 +5873,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -5600,13 +5924,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5645,11 +5971,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -5690,13 +6022,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5735,13 +6069,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5780,13 +6116,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5825,13 +6163,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5870,13 +6210,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5915,13 +6257,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -5960,11 +6304,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -6005,13 +6355,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6050,13 +6402,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6095,13 +6449,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6140,13 +6496,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6185,13 +6543,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6230,13 +6590,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6275,11 +6637,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -6318,13 +6682,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6363,13 +6729,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6402,11 +6770,13 @@
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -6439,11 +6809,13 @@
      "decoy": null,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -6482,13 +6854,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6527,13 +6901,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6572,13 +6948,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6617,13 +6995,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6662,13 +7042,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6707,13 +7089,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6752,11 +7136,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -6797,13 +7187,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6842,13 +7234,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6887,13 +7281,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -6932,11 +7328,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -6975,13 +7373,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7020,13 +7420,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7065,13 +7467,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7110,13 +7514,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7155,13 +7561,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7200,13 +7608,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7245,13 +7655,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7290,13 +7702,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7335,13 +7749,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7380,13 +7796,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7425,13 +7843,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7470,13 +7890,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7515,13 +7937,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7561,14 +7985,16 @@
      "real": [
       false,
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false,
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7607,13 +8033,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7652,13 +8080,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7697,13 +8127,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7742,13 +8174,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7787,13 +8221,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7832,13 +8268,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7877,13 +8315,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -7922,11 +8362,13 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": null,
-     "real": []
+     "real": [],
+     "flip": []
     }
    }
   },
@@ -7965,11 +8407,17 @@
      "decoy": true,
      "real": [
       false
+     ],
+     "flip": [
+      false
      ]
     },
     "qwen2.5:7b": {
      "decoy": true,
      "real": [
+      false
+     ],
+     "flip": [
       false
      ]
     }
@@ -8010,13 +8458,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8055,13 +8505,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8100,13 +8552,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8145,13 +8599,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8190,13 +8646,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8235,13 +8693,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8280,13 +8740,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8325,13 +8787,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8370,13 +8834,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8415,13 +8881,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8460,13 +8928,15 @@
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8505,13 +8975,15 @@
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8550,13 +9022,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8595,13 +9069,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8640,13 +9116,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8685,13 +9163,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8730,13 +9210,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8775,13 +9257,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8820,13 +9304,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8865,13 +9351,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   },
@@ -8910,13 +9398,15 @@
      "decoy": true,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     },
     "qwen2.5:7b": {
      "decoy": false,
      "real": [
       false
-     ]
+     ],
+     "flip": []
     }
    }
   }

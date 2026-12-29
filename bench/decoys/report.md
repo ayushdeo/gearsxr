@@ -37,3 +37,23 @@ A bond held at 1.1x its cutoff for 5 frames, then restored.
 |---|---|
 | Reported as an event | 100.0% |
 | Reported as one "transient" event | 100.0% |
+
+## Artifact flag: gemma2:9b
+
+| Measure | Value |
+|---|---|
+| Recall: sustained decoys flagged as possible artifacts | 99.0% (189 of 191) |
+| Precision: flagged events that were decoys | 100.0% (189 of 189) |
+| Real reaction events flagged | 0.0% (0 of 203) |
+| Reactions named | 200 of 200 (0 from names.json) |
+| Time asking the model | 44.3 min |
+
+## Artifact flag: qwen2.5:7b
+
+| Measure | Value |
+|---|---|
+| Recall: sustained decoys flagged as possible artifacts | 1.7% (3 of 180) |
+| Precision: flagged events that were decoys | 100.0% (3 of 3) |
+| Real reaction events flagged | 0.0% (0 of 185) |
+| Reactions named | 200 of 200 (0 from names.json) |
+| Time asking the model | 32.4 min |

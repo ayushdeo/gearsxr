@@ -630,3 +630,65 @@ Checked: `tests/review.test.ts` tests κ on textbook examples (Cohen 0.40, Fleis
 sampler (stratified, reproducible) and the agreement on two synthetic reviewers. In a browser
 (Playwright), the gzipped dump loads with the set in either order, all 120 set events are
 found, and the export carries the decisions, a corrected category and the reviewer's name.
+
+## Two cutoffs and settings in femtoseconds (Dec 2026, roadmap milestone 2.2)
+
+Pass test: the event count changes by less than 5% when the same run is saved every 5 fs
+instead of every 10 fs.
+
+The run: the same 352-atom tobermorite cell at 300 K (`run_tobermorite.py --ps 50 --dump-fs 5`),
+10 ps equilibration, then 50 ps saved every 5 fs (10,001 frames, 1.5 h on 4 threads). The
+10 fs version keeps every second frame. Tool: `npx tsx tools/thermal/sampling.ts <dump>
+bench/thermal/sampling-5fs --fs-per-frame 5`, results in
+[bench/thermal/sampling-5fs/report.md](../bench/thermal/sampling-5fs/report.md).
+
+| Settings | Events at 5 fs | Events at 10 fs | Change | Pass |
+|---|---|---|---|---|
+| frames (3/10/30 frames, old), one cutoff | 2,134 | 1,094 | −48.7% | no |
+| **fs (30/100/300 fs), one cutoff** | **1,097** | **1,094** | **−0.3%** | **yes** |
+| fs, break at 1.05× the cutoff | 988 | 979 | −0.9% | yes |
+| fs, break at 1.1× the cutoff | 1,007 | 1,000 | −0.7% | yes |
+| fs, break at 1.15× the cutoff | 132 | 162 | +22.7% | no |
+
+**It passes with the settings in fs.** With settings in frames, halving the saving interval
+halves every time window. More short Ca–O stretches then count, and the 5 fs run finds twice
+the events. With settings in fs, the windows stay the same length of time, and the count
+changes by 0.3%.
+
+**The second cutoff is not the default.** Every event in this run is a Ca–O bond; no covalent
+bond changes at 300 K. So the break factor only moves the Ca–O break distance: 3.26, 3.41 and
+3.57 Å for 1.05, 1.1 and 1.15. A Ca–O distance histogram over the run (every 20th frame) shows why
+the results depend so much on the factor:
+
+| Ca–O distance (Å) | Population |
+|---|---|
+| < 2.9 | first shell |
+| 2.95–3.05 | gap (fewest) |
+| 3.1–3.4 | a small group, peak near 3.3 |
+| 3.45–3.55 | gap |
+| 3.6–4.1 | second shell |
+
+The 3.10 Å cutoff sits on the rising edge of the 3.3 Å group, so those oxygens cross it often.
+A break past 1.05× or 1.1× cuts bond changes by 7% and 24% but does not change the event
+count much. At 1.1× many transients become coordination changes (487 and 513 at 10 fs, against
+814 and 280 with one cutoff), because a bond made by the 3.3 Å group is held. At 1.15× the
+break distance is past the 3.5 Å gap, so a bond almost never breaks: 162 events, and the test fails.
+The count measures where the break distance falls in this distribution, not a better answer,
+so the default stays at one cutoff (factor 1). The setting is in the viewer under "Detection
+sensitivity" for anyone who wants it.
+
+**For 1.2 (bonding rules):** the gap in the Ca–O distribution is at about 3.0 Å, not 3.10 Å. A
+Ca–O cutoff of 3.0 Å would sit in the gap and probably remove most of the transient flicker by
+itself. That changes events, so it would need a new detector version and a new review set. It
+is not done here.
+
+**Default unchanged.** Without the time between frames, the detector uses the frame settings as
+before. At 10 fs per frame the fs settings are the same 3/10/30 frames, so the 100 ps run, its
+reports and the 1.7 review set are unchanged (DETECTOR_VERSION stays 6). To get the fs
+settings, give the time between frames: `fsPerFrame` in code, or the "time between saved
+frames" field in the viewer.
+
+Checked: `tests/hysteresis.test.ts` covers one cutoff against two on a Ca–O distance that hovers
+at the cutoff, the frame conversions (5, 7, 10 and 50 fs), and the same motion saved at 5 and
+10 fs giving the same events. All 118 tests, the benchmark check and the decoy check pass with
+the defaults.

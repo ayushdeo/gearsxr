@@ -73,7 +73,8 @@ roadmap tab of the literature review. Done so far: 0.1 CI, 0.2 LAMMPS dumps, 0.3
 0.4 baselines runnable, 1.1 periodic boundaries, 1.2 bonding rules for ionic solids, 1.3 coordination and bridge
 categories (reviewer agreement still to measure), 1.4 decoy test (gemma2:9b flags 99% of
 sustained decoys and no real events), 1.5 a 100 ps thermal tobermorite run (model names 99.0% and 95.4%
-checkable), 1.6 fix reaxff/species baseline on that run; for 1.7 the
+checkable), 1.6 fix reaxff/species baseline on that run, 2.2 settings in femtoseconds (event count
+changes 0.3% between 5 fs and 10 fs saving) and an optional second cutoff; for 1.7 the
 120-event review set and the agreement tools are ready for the group's reviews
 ([review-guide.md](review-guide.md)).
 

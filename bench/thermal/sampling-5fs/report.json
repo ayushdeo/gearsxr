@@ -1,0 +1,117 @@
+{
+ "atoms": 352,
+ "ps": 50,
+ "fsPerFrame": 5,
+ "rows": [
+  {
+   "name": "frames (old settings), one cutoff",
+   "breakFactor": 1,
+   "inFs": false,
+   "fine": {
+    "events": 2134,
+    "changes": 3813,
+    "byCategory": {
+     "transient": 979,
+     "coordination-change": 1155
+    }
+   },
+   "coarse": {
+    "events": 1094,
+    "changes": 3366,
+    "byCategory": {
+     "transient": 814,
+     "coordination-change": 280
+    }
+   },
+   "seconds": 36.677
+  },
+  {
+   "name": "fs, one cutoff",
+   "breakFactor": 1,
+   "inFs": true,
+   "fine": {
+    "events": 1097,
+    "changes": 3291,
+    "byCategory": {
+     "transient": 812,
+     "coordination-change": 285
+    }
+   },
+   "coarse": {
+    "events": 1094,
+    "changes": 3366,
+    "byCategory": {
+     "transient": 814,
+     "coordination-change": 280
+    }
+   },
+   "seconds": 35.899
+  },
+  {
+   "name": "fs, break at 1.05x the cutoff",
+   "breakFactor": 1.05,
+   "inFs": true,
+   "fine": {
+    "events": 988,
+    "changes": 3071,
+    "byCategory": {
+     "transient": 709,
+     "coordination-change": 279
+    }
+   },
+   "coarse": {
+    "events": 979,
+    "changes": 3129,
+    "byCategory": {
+     "transient": 710,
+     "coordination-change": 269
+    }
+   },
+   "seconds": 64.157
+  },
+  {
+   "name": "fs, break at 1.1x the cutoff",
+   "breakFactor": 1.1,
+   "inFs": true,
+   "fine": {
+    "events": 1007,
+    "changes": 2459,
+    "byCategory": {
+     "coordination-change": 529,
+     "transient": 478
+    }
+   },
+   "coarse": {
+    "events": 1000,
+    "changes": 2549,
+    "byCategory": {
+     "coordination-change": 513,
+     "transient": 487
+    }
+   },
+   "seconds": 70.87
+  },
+  {
+   "name": "fs, break at 1.15x the cutoff",
+   "breakFactor": 1.15,
+   "inFs": true,
+   "fine": {
+    "events": 132,
+    "changes": 220,
+    "byCategory": {
+     "coordination-change": 54,
+     "transient": 78
+    }
+   },
+   "coarse": {
+    "events": 162,
+    "changes": 278,
+    "byCategory": {
+     "coordination-change": 60,
+     "transient": 102
+    }
+   },
+   "seconds": 72.869
+  }
+ ]
+}

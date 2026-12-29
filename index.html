@@ -550,14 +550,22 @@
         <div class="chFooter">
           <details class="chDisclosure">
             <summary>Detection sensitivity (advanced)</summary>
-            <div class="chForm chInline">
+            <div class="chForm">
               <div class="chField">
-                <label for="chaptersPersist">Ignore bond changes that last fewer than (frames)</label>
-                <input id="chaptersPersist" type="number" min="1" max="100" />
+                <label for="chaptersFsPerFrame">Time between saved frames (fs; blank if not known)</label>
+                <input id="chaptersFsPerFrame" type="number" min="0.01" step="any" placeholder="not known" />
               </div>
-              <button id="chaptersDetectBtn" class="btn" type="button">Apply</button>
+              <div class="chField">
+                <label id="chaptersPersistLabel" for="chaptersPersist">Ignore bond changes that last fewer than (frames)</label>
+                <input id="chaptersPersist" type="number" min="1" />
+              </div>
+              <div class="chField">
+                <label for="chaptersBreakFactor">A bond breaks only past (× its cutoff; 1 = one cutoff)</label>
+                <input id="chaptersBreakFactor" type="number" min="1" max="2" step="0.01" />
+              </div>
+              <div class="row"><button id="chaptersDetectBtn" class="btn" type="button">Apply</button></div>
             </div>
-            <p class="chHint">Very brief changes are usually atoms vibrating near the bonding distance. Raise the number to see fewer, longer-lasting events; lower it to catch short ones.</p>
+            <p class="chHint">Very brief changes are usually atoms vibrating near the bonding distance. Raise the number to see fewer, longer-lasting events; lower it to catch short ones. With the time between frames given, this is in femtoseconds, so it means the same whether the run was saved often or rarely. A break distance above 1 (for example 1.1) stops a bond that hovers at its cutoff from breaking and re-forming over and over: it forms at the cutoff and breaks only past the larger distance.</p>
           </details>
           <div class="chKeys" aria-label="Keyboard shortcuts">
             <span><kbd>[</kbd><kbd>]</kbd> Previous, next</span>

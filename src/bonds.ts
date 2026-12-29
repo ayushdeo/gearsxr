@@ -52,7 +52,7 @@ export const BOND_RULE_TEXT =
  * Element index per atom and the squared cutoff for every element pair in a
  * frame, so the neighbor loops look cutoffs up instead of recomputing them.
  */
-function cutoffTable(symbols: string[], numAtoms: number) {
+function cutoffTable(symbols: string[], numAtoms: number, scale = 1) {
   const index = new Map<string, number>();
   const types = new Int32Array(numAtoms);
   for (let i = 0; i < numAtoms; i++) {
@@ -69,7 +69,7 @@ function cutoffTable(symbols: string[], numAtoms: number) {
   let maxCutoff = 0;
   for (let a = 0; a < k; a++) {
     for (let b = 0; b < k; b++) {
-      const c = bondCutoff(names[a], names[b]);
+      const c = bondCutoff(names[a], names[b]) * scale;
       cutSq[a * k + b] = c * c;
       maxCutoff = Math.max(maxCutoff, c);
     }
@@ -89,10 +89,12 @@ export function computeBonds(
   numAtoms: number,
   symbols: string[],
   cell: Cell | null = null,
+  /** Multiplies every cutoff; the detector uses it for the larger break distance. */
+  scale = 1,
 ): Bond[] {
-  if (cell) return computePeriodicBonds(positions, frameIndex, numAtoms, symbols, cell);
+  if (cell) return computePeriodicBonds(positions, frameIndex, numAtoms, symbols, cell, scale);
   const base = frameIndex * numAtoms * 3;
-  const { types, k, cutSq, maxCutoff } = cutoffTable(symbols, numAtoms);
+  const { types, k, cutSq, maxCutoff } = cutoffTable(symbols, numAtoms, scale);
   if (maxCutoff === 0) return [];
   const cellSize = maxCutoff;
 
@@ -161,9 +163,10 @@ function computePeriodicBonds(
   numAtoms: number,
   symbols: string[],
   cell: Cell,
+  scale = 1,
 ): Bond[] {
   const base = frameIndex * numAtoms * 3;
-  const { types, k, cutSq, maxCutoff } = cutoffTable(symbols, numAtoms);
+  const { types, k, cutSq, maxCutoff } = cutoffTable(symbols, numAtoms, scale);
   if (maxCutoff === 0) return [];
   const bins = cell.widths.map((w) => Math.max(1, Math.floor(w / maxCutoff))) as [number, number, number];
   const inv = cell.inverse;

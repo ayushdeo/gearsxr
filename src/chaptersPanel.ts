@@ -8,7 +8,7 @@
 
 import { pairDistance } from "./cell";
 import ChapterWorker from "./chapterWorker?worker&inline";
-import { DEFAULT_DETECT_OPTIONS, type BondPair, type DetectOptions, type DetectedEvent } from "./chapterDetect";
+import { DEFAULT_DETECT_OPTIONS, frameOptions, type BondPair, type DetectOptions, type DetectedEvent } from "./chapterDetect";
 import {
   buildExport,
   fingerprint,
@@ -41,6 +41,9 @@ export interface ChaptersPanelOptions {
   prevBtn: HTMLButtonElement;
   nextBtn: HTMLButtonElement;
   persistInput: HTMLInputElement;
+  persistLabel: HTMLElement;
+  fsPerFrameInput: HTMLInputElement;
+  breakFactorInput: HTMLInputElement;
   aiBtn: HTMLButtonElement;
   aiEndpointInput: HTMLInputElement;
   aiModelSelect: HTMLSelectElement;
@@ -200,14 +203,41 @@ export class ChaptersPanel {
       else if (this.aiState === "disconnected" || this.aiState === "checking") void this.refreshModels();
       else void this.runAi();
     });
-    opts.persistInput.value = String(this.detectOptions.minPersistFrames);
+    this.showDetectOptions();
     opts.persistInput.addEventListener("change", () => {
-      const value = Math.round(Number(opts.persistInput.value));
-      this.detectOptions.minPersistFrames = Number.isFinite(value) ? Math.min(Math.max(value, 1), 100) : 3;
-      opts.persistInput.value = String(this.detectOptions.minPersistFrames);
+      const value = Number(opts.persistInput.value);
+      if (this.detectOptions.fsPerFrame) {
+        this.detectOptions.minPersistFs = Number.isFinite(value) && value > 0 ? Math.min(value, 10000) : DEFAULT_DETECT_OPTIONS.minPersistFs;
+      } else {
+        this.detectOptions.minPersistFrames = Number.isFinite(value) ? Math.min(Math.max(Math.round(value), 1), 100) : 3;
+      }
+      this.showDetectOptions();
+      void this.detect();
+    });
+    opts.fsPerFrameInput.addEventListener("change", () => {
+      const value = Number(opts.fsPerFrameInput.value);
+      if (opts.fsPerFrameInput.value.trim() && Number.isFinite(value) && value > 0) this.detectOptions.fsPerFrame = value;
+      else delete this.detectOptions.fsPerFrame;
+      this.showDetectOptions();
+      void this.detect();
+    });
+    opts.breakFactorInput.addEventListener("change", () => {
+      const value = Number(opts.breakFactorInput.value);
+      this.detectOptions.breakFactor = Number.isFinite(value) ? Math.min(Math.max(value, 1), 2) : 1;
+      this.showDetectOptions();
       void this.detect();
     });
     this.setAiStatus("checking", "Checking for a local model…");
+  }
+
+  /** Shows the detector settings; persistence is in fs once the time between frames is known. */
+  private showDetectOptions() {
+    const o = this.detectOptions;
+    const inFs = Boolean(o.fsPerFrame);
+    this.opts.fsPerFrameInput.value = inFs ? String(o.fsPerFrame) : "";
+    this.opts.persistLabel.textContent = `Ignore bond changes that last less than (${inFs ? "fs" : "frames"})`;
+    this.opts.persistInput.value = String(inFs ? (o.minPersistFs ?? DEFAULT_DETECT_OPTIONS.minPersistFs) : o.minPersistFrames);
+    this.opts.breakFactorInput.value = String(o.breakFactor ?? 1);
   }
 
   /** Called for every XYZ load. Multi-frame trajectories are scanned at once. */
@@ -243,7 +273,7 @@ export class ChaptersPanel {
     this.reviewSet = set;
     if (set) {
       this.detectOptions = { ...DEFAULT_DETECT_OPTIONS, ...set.detector.options };
-      this.opts.persistInput.value = String(this.detectOptions.minPersistFrames);
+      this.showDetectOptions();
     }
     if (this.trajectory && this.lastEvents?.options === JSON.stringify(this.detectOptions)) this.applyEvents(this.lastEvents.events);
     else if (this.trajectory) void this.detect();
@@ -775,7 +805,7 @@ export class ChaptersPanel {
       el("p", "chStepHint", "The bonds the detector saw form or break. Two atoms count as bonded when they are closer than the cutoff for that pair of elements."),
       el("p", "chText", `Detector's description: ${chapter.label}`),
     );
-    const { before, after } = bracketFrames(this.trajectory, chapter, this.detectOptions.minPersistFrames);
+    const { before, after } = bracketFrames(this.trajectory, chapter, frameOptions(this.detectOptions).minPersistFrames);
     // A bond that flips several times within one event is listed once, with how often.
     const bonds: Array<{ pair: BondPair; formed: boolean; times: number }> = [];
     for (const [list, formed] of [[chapter.formed, true], [chapter.broken, false]] as const) {

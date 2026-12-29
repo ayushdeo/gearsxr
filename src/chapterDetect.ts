@@ -15,6 +15,13 @@
 // partners), so an atom's consecutive changes in opposite directions (a break
 // then a formation, or a formation then a break) link within
 // `transferWindowFrames`.
+// Two cutoffs (hysteresis): with `breakFactor` above 1, a bond forms at its
+// cutoff but breaks only past cutoff x breakFactor, so a distance hovering at
+// the cutoff doesn't flip the bond back and forth.
+// Time: when `fsPerFrame` is known, the persistence and grouping windows are
+// taken from the *Fs settings, so the same settings mean the same thing at
+// any saving interval. Without it (reaction paths, files with no time step)
+// the frame counts are used as given.
 // In a periodic cell (extended-XYZ Lattice) bonds and displacements use the
 // minimum image, so bonds across a cell wall are seen and an atom wrapping
 // through a wall is neither a jump nor an event.
@@ -40,6 +47,16 @@ export interface DetectOptions {
    * moved; bond changes involving it on that frame are absorbed silently.
    */
   jumpThreshold: number;
+  /** A bond that is held breaks only beyond its cutoff times this (1 = one cutoff). */
+  breakFactor?: number;
+  /** Femtoseconds between saved frames. When set, the three *Fs windows below replace the frame counts. */
+  fsPerFrame?: number;
+  /** How long (fs) a new bond state must hold. */
+  minPersistFs?: number;
+  /** Changes sharing an atom within this many fs merge into one event. */
+  groupWindowFs?: number;
+  /** An atom's break and next formation link within this many fs. */
+  transferWindowFs?: number;
 }
 
 export const DEFAULT_DETECT_OPTIONS: DetectOptions = {
@@ -47,7 +64,29 @@ export const DEFAULT_DETECT_OPTIONS: DetectOptions = {
   groupWindowFrames: 10,
   transferWindowFrames: 30,
   jumpThreshold: 2.5,
+  breakFactor: 1,
+  // The frame counts above at 10 fs per frame.
+  minPersistFs: 30,
+  groupWindowFs: 100,
+  transferWindowFs: 300,
 };
+
+/**
+ * The frame counts the detector uses: the *Fs windows converted at `fsPerFrame`
+ * when it is set (persistence rounds up, so a state lasts at least that long),
+ * otherwise the frame counts as given.
+ */
+export function frameOptions(options: DetectOptions): DetectOptions {
+  const dt = options.fsPerFrame;
+  if (!dt || !(dt > 0)) return options;
+  const fs = { ...DEFAULT_DETECT_OPTIONS, ...options };
+  return {
+    ...options,
+    minPersistFrames: Math.max(1, Math.ceil(fs.minPersistFs! / dt - 1e-9)),
+    groupWindowFrames: Math.max(1, Math.round(fs.groupWindowFs! / dt)),
+    transferWindowFrames: Math.max(1, Math.round(fs.transferWindowFs! / dt)),
+  };
+}
 
 export type BondPair = [number, number];
 
@@ -125,10 +164,11 @@ function detectBondChanges(trajectory: Trajectory, options: DetectOptions, onPro
   const keyOf = (a: number, b: number) => a * numAtoms + b;
   const changes: BondChange[] = [];
 
-  const bondKeys = (frame: number) => {
+  const breakFactor = Math.max(1, options.breakFactor ?? 1);
+  const bondKeys = (frame: number, scale = 1) => {
     const keys = new Set<number>();
     const symbols = frameSymbols(trajectory, frame);
-    for (const bond of computeBonds(trajectory.positions, frame, numAtoms, symbols, frameCell(trajectory, frame))) {
+    for (const bond of computeBonds(trajectory.positions, frame, numAtoms, symbols, frameCell(trajectory, frame), scale)) {
       keys.add(keyOf(bond.a, bond.b));
     }
     return keys;
@@ -139,7 +179,12 @@ function detectBondChanges(trajectory: Trajectory, options: DetectOptions, onPro
   onProgress?.(1, numFrames);
 
   for (let frame = 1; frame < numFrames; frame++) {
-    const current = bondKeys(frame);
+    // A bond not held forms within its cutoff; a held one stays until past cutoff x breakFactor.
+    const within = bondKeys(frame);
+    const loose = breakFactor > 1 ? bondKeys(frame, breakFactor) : within;
+    const isBonded = (key: number) => (stable.has(key) ? loose.has(key) : within.has(key));
+    const current = new Set<number>(within);
+    for (const key of stable) if (loose.has(key)) current.add(key);
     const jumped = jumpedAtoms(trajectory, frame, options.jumpThreshold);
 
     // Adjacency over bonds held before or at this frame, built only when a
@@ -165,7 +210,7 @@ function detectBondChanges(trajectory: Trajectory, options: DetectOptions, onPro
     for (const key of candidates) {
       const a = Math.floor(key / numAtoms);
       const b = key % numAtoms;
-      const observed = current.has(key);
+      const observed = isBonded(key);
       const accepted = stable.has(key);
 
       if (observed === accepted) {
@@ -365,6 +410,7 @@ export function detectBondEvents(
   onProgress?: DetectProgress,
 ): DetectedEvent[] {
   if (trajectory.numFrames < 2 || trajectory.numAtoms < 2) return [];
+  options = frameOptions({ ...DEFAULT_DETECT_OPTIONS, ...options });
   const changes = detectBondChanges(trajectory, options, onProgress);
 
   return groupChanges(changes, options.groupWindowFrames, options.transferWindowFrames)

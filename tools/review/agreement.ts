@@ -113,15 +113,8 @@ export function analyse(set: ReviewSet, reviewers: Reviewer[]) {
   return { names, pairs, fleiss, decidedByAll: decidedByAll.length, events, categoryKept, acceptedReviews: accepted.length, categoryByReviewer, pass };
 }
 
-function main() {
-  const [setPath, outDir, ...exports] = process.argv.slice(2);
-  if (!setPath || !outDir || exports.length < 2) {
-    console.error("Usage: npx tsx tools/review/agreement.ts <review-set.json> <out dir> <export.json> <export.json> [...]");
-    process.exit(1);
-  }
-  const set = parseReviewSet(readFileSync(setPath, "utf8"));
-  if (!set) throw new Error(`${setPath} is not a review set`);
-  const reviewers = exports.map((f) => readReviewer(set, JSON.parse(readFileSync(f, "utf8")) as ChaptersExport, f));
+/** The report lines and the reviewed set for a set and its reviewers. */
+export function agreementReport(set: ReviewSet, reviewers: Reviewer[]) {
   const a = analyse(set, reviewers);
 
   const pct = (x: number) => (Number.isFinite(x) ? `${(x * 100).toFixed(1)}%` : "n/a");
@@ -163,26 +156,33 @@ function main() {
       lines.push(`| frames ${e.startFrame}–${e.endFrame} | ${e.category} | ${e.detectorLabel} | ${who} |`);
     }
   }
+  const reviewedSet = {
+    format: "gearsxr-reviewed-set",
+    version: 1,
+    reviewSet: set.name,
+    trajectory: set.trajectory,
+    detector: set.detector,
+    sampling: set.sampling,
+    reviewers: a.names,
+    agreement: { pairs: a.pairs, fleiss: a.fleiss, pass: a.pass },
+    events: a.events,
+  };
+  return { lines, reviewedSet };
+}
+
+function main() {
+  const [setPath, outDir, ...exports] = process.argv.slice(2);
+  if (!setPath || !outDir || exports.length < 2) {
+    console.error("Usage: npx tsx tools/review/agreement.ts <review-set.json> <out dir> <export.json> <export.json> [...]");
+    process.exit(1);
+  }
+  const set = parseReviewSet(readFileSync(setPath, "utf8"));
+  if (!set) throw new Error(`${setPath} is not a review set`);
+  const reviewers = exports.map((f) => readReviewer(set, JSON.parse(readFileSync(f, "utf8")) as ChaptersExport, f));
+  const { lines, reviewedSet } = agreementReport(set, reviewers);
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, "report.md"), lines.join("\n") + "\n");
-  writeFileSync(
-    join(outDir, "reviewed-set.json"),
-    JSON.stringify(
-      {
-        format: "gearsxr-reviewed-set",
-        version: 1,
-        reviewSet: set.name,
-        trajectory: set.trajectory,
-        detector: set.detector,
-        sampling: set.sampling,
-        reviewers: a.names,
-        agreement: { pairs: a.pairs, fleiss: a.fleiss, pass: a.pass },
-        events: a.events,
-      },
-      null,
-      1,
-    ) + "\n",
-  );
+  writeFileSync(join(outDir, "reviewed-set.json"), JSON.stringify(reviewedSet, null, 1) + "\n");
   console.log(lines.join("\n"));
 }
 

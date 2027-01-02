@@ -75,8 +75,8 @@ categories (reviewer agreement still to measure), 1.4 decoy test (gemma2:9b flag
 sustained decoys and no real events), 1.5 a 100 ps thermal tobermorite run (model names 99.0% and 95.4%
 checkable), 1.6 fix reaxff/species baseline on that run, 2.2 settings in femtoseconds (event count
 changes 0.3% between 5 fs and 10 fs saving) and an optional second cutoff; for 1.7 the
-120-event review set and the agreement tools are ready for the group's reviews
-([review-guide.md](review-guide.md)).
+120-event review set, the agreement tools and machine reviewers (ReaxFF bond orders and local
+models, blind to the detector's answer) are ready ([review-guide.md](review-guide.md)).
 
 Later: room sync of reviews, review from inside VR, an import for labels, and a hosted-model
 route through our own Worker.

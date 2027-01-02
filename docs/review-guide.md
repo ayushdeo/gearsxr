@@ -1,6 +1,7 @@
 # Reviewing a set of events
 
-This is how two or more people in the group review the same events independently, so that their
+This is how two or more people in the group review the same events independently (or, below,
+how machine reviewers do it when people cannot), so that their
 agreement can be measured (Cohen's κ) and the reviewed events released as a labelled data set
 (roadmap milestone 1.7, and later 2.7 and P4).
 
@@ -83,6 +84,46 @@ file) and writes:
 - `reviewed-set.json`: every event with its bonds, the detector's name and category, each
   reviewer's decision, category, name and note, and the consensus (accepted, rejected,
   disagree). This is the exported set for 1.7.
+
+## Machine review (when the group cannot review)
+
+Reviewers that never see the detector's name or category can stand in for people:
+`tools/review/machine_review.ts`. They write the same export files as the viewer, so the
+agreement step is the same. Run it where the trajectory and Ollama are (about an hour in all):
+
+```
+D=bench/review/tobermorite-300K/machine
+npx tsx tools/review/machine_review.ts prepare tobermorite-300K.dump.gz bench/review/tobermorite-300K/review-set.json $D
+python tools/review/bond_orders.py tobermorite-300K.dump.gz $D           # about 6 min, 0.5 GB temporary disk
+npx tsx tools/review/machine_review.ts bond-orders $D
+npx tsx tools/review/machine_review.ts llm $D --model gemma2:9b          # resumes if stopped
+npx tsx tools/review/machine_review.ts llm $D --model qwen2.5:7b
+npx tsx tools/review/machine_review.ts report $D
+```
+
+- **prepare** runs the detector with the set's settings and writes `evidence.json`: for each
+  event, the distance of every changed pair and the ion's number of neighbors, from 100 fs
+  before the event to 100 fs after. It also adds 20 **control events** with a known answer:
+  10 clear accepts from outside the set (every changed distance at least 0.3 Å past the
+  cutoff on each side for 10% of the window), and for each a reject twin, the same motion with
+  the distances scaled toward the cutoff so they stay within 0.15 Å of it. The twins' distances
+  are made up; they test whether a reviewer judges the size of the change.
+- **bond_orders.py** reads the dump again with LAMMPS and writes the ReaxFF bond order of each
+  changed pair in every frame (`bond-orders.json`). The bond order is the force field's own
+  measure of bonding, separate from our distance cutoffs.
+- **bond-orders** is the first reviewer. A pair is bonded at a bond order of 0.05 or more and
+  apart at 0.01 or less. It really changes when, from the event's start, it holds the state
+  opposite to its state before the event for 30 fs. The event is accepted when every changed
+  pair does. Its category is transient when every pair ends as it started, and otherwise a
+  coordination change (for an ion).
+- **llm** is a local model given the evidence and the accept or reject rules above, but not the
+  detector's name or category. It answers accept or reject, a category and a reason. Answers
+  are saved as they come in `answers/<model>.json`.
+- **report** writes `report.md`: how often each reviewer gets the controls right, how the
+  bond-order verdicts change with the threshold, and the agreement (Cohen's κ for each pair,
+  Fleiss' κ over all, the 1.3 category check). It also writes `reviewed-set.json`.
+
+`bench/` is ignored by git, so commit the results with `git add -f $D`.
 
 ## Making a new set
 

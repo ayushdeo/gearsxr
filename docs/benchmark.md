@@ -692,3 +692,50 @@ Checked: `tests/hysteresis.test.ts` covers one cutoff against two on a Ca–O di
 at the cutoff, the frame conversions (5, 7, 10 and 50 fs), and the same motion saved at 5 and
 10 fs giving the same events. All 118 tests, the benchmark check and the decoy check pass with
 the defaults.
+
+## Machine review (Jan 2027, roadmap 1.3 and 1.7)
+
+The group cannot review the 120-event set, so the pass tests for 1.3, 1.7 and P4 now accept
+reviewers that are not people. They have to be independent of the detector: none of them sees the
+detector's name or category. How to run them: [review-guide.md](review-guide.md#machine-review-when-the-group-cannot-review).
+
+- **ReaxFF bond orders.** LAMMPS reads the dump again (`rerun`) and gives the force field's bond
+  order for each changed pair in every frame. The bond order is ReaxFF's own measure of bonding,
+  so this reviewer does not use our cutoffs.
+- **Two local models** (gemma2:9b and qwen2.5:7b through Ollama). Each gets the distance of every
+  changed pair and the ion's number of neighbors, from 100 fs before the event to 100 fs after,
+  with the accept or reject rules of the review guide.
+- **Control events** with a known answer go to every reviewer with the set: 10 clear accepts,
+  and for each a reject twin with the same motion scaled toward the cutoff. They measure each
+  reviewer's accuracy.
+
+**Ca–O bond order and distance** (the 34 review pairs of the test below, every frame of their windows; median in each 0.1 Å bin):
+
+| Ca–O distance (Å) | 2.3 | 2.5 | 2.6 | 2.7 | 2.8 | 2.9 | 3.0 | 3.1 | 3.2 and up |
+|---|---|---|---|---|---|---|---|---|---|
+| Bond order | 0.52 | 0.32 | 0.21 | 0.14 | 0.07 | 0.03 | 0.01 | 0.00 | 0.00 |
+
+By ReaxFF's measure, the Ca–O bond is gone at about 3.0 Å, where the distance histogram of 2.2
+has its gap. A pair that only moves between 3.0 and 3.4 Å crosses our 3.10 Å cutoff with no bond
+order on either side, and this reviewer rejects it. The rule: a pair is bonded at a bond order of
+0.05 or more (about 2.85 Å) and apart at 0.01 or less (about 3.0 Å). It really changes when, from
+the event's start, it holds the state opposite to its state before the event for 30 fs.
+
+**Test of the tools** on the 50 ps run saved every 5 fs (the 10 fs version, 5,001 frames): a set
+of 120 of its 1,094 events made with `make_set.ts`, 34 distinct pairs. The rerun took 3.0 min on
+4 threads. The bond-order reviewer got all 10 clear accepts right and accepted 89 of the 120 set
+events. How that depends on the threshold:
+
+| Bond order for "bonded" | 0.02 | **0.05** | 0.1 | 0.2 |
+|---|---|---|---|---|
+| Set events accepted | 102 | **89** | 62 | 22 |
+| Clear accepts accepted | 10 of 10 | 10 of 10 | 10 of 10 | 2 of 10 |
+
+At 0.2 (about 2.6 Å) the rule asks for a pair to reach the inner first shell, which even clear
+accepts often do not. 0.05 is the highest threshold that gets all clear accepts right. The model
+step was tested with a stand-in server, so there are no model numbers yet. The real run uses the
+100 ps dump and the models on the laptop.
+
+Checked: `tests/machinereview.test.ts` (evidence, controls, bond-order verdicts and thresholds,
+model answers, exports read by the agreement tool). The bond orders match the distances frame by
+frame (the table above, recomputed from the review pairs).
